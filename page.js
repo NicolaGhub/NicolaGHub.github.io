@@ -1,7 +1,6 @@
 // Shared by index.html (cozy) and black.html: the launch behind the name, and the project cards.
 import {mountTrinity} from './trinity/trinity.js';
 const $=id=>document.getElementById(id),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const cozy=document.documentElement.dataset.look==='cozy'; // the film is only in the cozy look
 
 // ---- First screen. The launch module follows the scroll position of its section, so scrolling
 // the clipped box around it from 0 to the end plays the whole flight.
@@ -28,7 +27,7 @@ const cozy=document.documentElement.dataset.look==='cozy'; // the film is only i
 const mounted=new Set();
 function fill(card){                    // the heavy parts of Trinity load when its card first opens
   if(card.id!=='trinity'||!card.open||mounted.has(card))return;
-  mounted.add(card);mountTrinity($('story'),{parts:cozy?['launch','reel']:['launch']});mountTrinity($('gallery'),{parts:['posters']});
+  mounted.add(card);mountTrinity($('story'),{parts:['launch','reel']});mountTrinity($('gallery'),{parts:['posters']});
 }
 for(const card of document.querySelectorAll('.card')){
   card.addEventListener('toggle',()=>fill(card));

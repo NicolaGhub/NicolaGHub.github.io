@@ -16,8 +16,7 @@ function arrive(){
   try{place=JSON.parse(sessionStorage.getItem(KEY));sessionStorage.removeItem(KEY)}catch{}
   if(!place)return;
   for(const id of place[2]||[]){const c=document.getElementById(id);if(c){c.open=true;c.dispatchEvent(new Event('toggle'))}} // fills the card now
-  let s=place[0]?document.getElementById(place[0]):document.querySelector('footer');
-  if(!s&&place[0]==='how'){s=document.getElementById('posters');place[1]=0} // the film is only in the cozy look: go to what follows it
+  const s=place[0]?document.getElementById(place[0]):document.querySelector('footer');
   if(!s)return;
   const go=()=>{const r=s.getBoundingClientRect();scrollTo({top:scrollY+r.top+place[1]*r.height,behavior:'instant'})};
   go();
