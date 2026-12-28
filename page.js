@@ -58,3 +58,5 @@ for(const link of document.querySelectorAll('.play'))link.addEventListener('clic
   f.onload=()=>{timer=setInterval(()=>f.contentWindow?.postMessage(JSON.stringify({event:'listening',id:1}),host),250)}; // asks the player to report its state
   link.replaceWith(f);f.focus();
 });
+
+for(const v of document.querySelectorAll('.clip video'))v.addEventListener('ended',()=>{if(!document.fullscreenElement)v.load()}); // back to the picture
