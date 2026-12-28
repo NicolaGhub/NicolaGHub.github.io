@@ -34,12 +34,13 @@ mountTrinity(document.querySelector('#fly-in'), {parts: ['launch'], assets: 'ass
 | `--tr-body` | Archivo | text typeface |
 | `--tr-head` | same as `--tr-body` | heading typeface |
 | `--tr-case` | `uppercase` | capitals in headings and buttons, or `none` |
+| `--tr-fade` | `24svh` | height of the soft lower edge of the launch, which fades into whatever is behind it. `0px` for a hard edge |
 
 The page loads the typefaces.
 
 ## Files read from `assets/`
 
-- `other/trinity-3d/`: `trinity-flower-flight.json`, `trinity-trajectory.json`, `trinity-rocket-v2.bin`, `trinity-descents.json`, `launch-ground.webp`, `launch-ground-near.webp`, `launch-plants.bin`, `launch-pad.bin`
+- `other/trinity-3d/`: `trinity-flower-flight.json`, `trinity-trajectory.json`, `trinity-rocket-v3.bin`, `trinity-descents.json`, `launch-ground.webp`, `launch-ground-near.webp`, `launch-plants.bin`, `launch-pad-v2.bin`
 - `video/`: `trinity-story.mp4`, `trinity-story-small.mp4`
 - `photos/`: the posters, their `-s` versions and the two patches
 
@@ -51,10 +52,14 @@ The page loads the typefaces.
 - Dragging sideways steers the drone, which goes on by itself four seconds later. With a mouse, dragging up and down tilts it. Vertical swipes still scroll the page.
 - It draws only while on screen, and lowers its resolution on slow devices.
 - No parent of the container may have `overflow: hidden`, or the scene stops staying in place. `overflow: clip` is fine.
-- `launch-pad.bin` uses the rocket's vertex format, in metres. The rocket starts on its holder; the lift is taken out again as it climbs.
+- `launch-pad-v2.bin` uses the rocket's vertex format, in metres. The rocket starts on its holder; the lift is taken out again as it climbs.
 - `launch-plants.bin` holds 16 bytes per plant or tuft of leaves: position in cm (3 × int16), width and height (2 × uint8, / 20 = metres), normal (3 × int8), kind (0 leaves, 1 stalk, 2 post), colour (3 × uint8), seed.
+- The end of the flight: the two nose halves swing open on their hinges at 2.85 s, the parachute comes out folded, fills from the crown and pulls the cord tight at about 4.7 s. Times come from the ground video. The linkage that opens the nose is not drawn, and the halves stay attached.
+- After the nose opens the measured spin is faster than playback can show, so the module smooths and slows the attitude it draws. The data files are untouched, and so is the path.
+- Smoke and flames are decoration. The flames stop at the deck of the pad.
+- The ground after dark is the cost surface with real relief, drawn at half resolution.
 - What is real: the flight. The ground is a photo stitched from the onboard video. Plants stand where the photo shows them, but shapes and most heights are estimated. The rocket and its pad are drawn 23 times larger, its sway 28 times. Beyond 140 m from the pad the ground is a mirrored copy, not the real surroundings.
-- `launch-field.webp` and `trinity-rocket.bin` are no longer used by the module.
+- `launch-field.webp`, `trinity-rocket.bin`, `trinity-rocket-v2.bin` and `launch-pad.bin` are no longer used by the module.
 
 ## Changes made by the site agent when importing the zip
 
