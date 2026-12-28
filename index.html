@@ -7,7 +7,7 @@
 <meta name="description" content="Nicola Gaiani, MSc Space Systems student at ETH Zürich. Guidance, navigation and control, flight software and electronics.">
 
 <meta property="og:title" content="Nicola Gaiani">
-<meta property="og:description" content="I build rockets that steer themselves. Try to balance one.">
+<meta property="og:description" content="I build rockets that steer themselves, and study Space Systems at ETH Zürich.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M16 4c5 5 5 11 5 17H11c0-6 0-12 5-17z' fill='%23fff'/%3E%3Cpath d='M13 22h6l-3 7z' fill='%23ffb35c'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="trinity/trinity.css">
@@ -26,11 +26,6 @@ p{margin:0;max-width:60ch}a{color:inherit;text-underline-offset:.25em}
 #top p{margin-top:18px;font-size:clamp(18px,1.7vw,22px);max-width:44ch}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
 .two p{margin-top:20px}
-#simbox{position:relative;touch-action:pan-y}
-#sim{display:block;width:100%;height:min(78svh,700px)}
-.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-#trinity button{min-height:48px;padding:0 20px;font:inherit;font-weight:600;line-height:1;cursor:pointer}
-#msg{min-height:3.1em;margin-top:14px;font-variant-numeric:tabular-nums}
 .go{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:16px}.go a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
 .num{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:clamp(40px,6vw,72px) 0 0}
 .num div{display:flex;flex-direction:column-reverse}.num dd{margin:0;font:var(--num);line-height:1.1}
@@ -40,16 +35,13 @@ ul{list-style:none;margin:0;padding:0}
 .rows span{display:block;opacity:.75;margin-top:6px}.rows .go{margin-top:4px}
 .sat{width:100%;max-width:420px;display:block;margin:auto}
 footer .go{font-size:20px}
-@media(max-width:760px){.two,.rows li{grid-template-columns:minmax(0,1fr)}.num{grid-template-columns:repeat(2,minmax(0,1fr))}#sim{height:480px}}
+@media(max-width:760px){.two,.rows li{grid-template-columns:minmax(0,1fr)}.num{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-h1,h2,h3,#trinity button{text-transform:uppercase;font-stretch:100%}
+h1,h2,h3{text-transform:uppercase;font-stretch:100%}
 h1{font-size:clamp(46px,10.6vw,168px);font-weight:650;letter-spacing:-.025em;line-height:.95}
 h2{font-size:clamp(32px,4.4vw,60px);font-weight:650;letter-spacing:-.01em}h3{font-size:20px;font-weight:650;line-height:1.2}
-#trinity button{background:#000;color:#fff;border:1.5px solid #fff;border-radius:0}
-#trinity button:hover,#trinity button.main{background:#fff;color:#000}
 #top{min-height:max(480px,100svh);padding:120px max(4vw,16px)}#trinity{overflow-x:clip}
-#simbox::before{content:"";position:absolute;inset:35% -15% -8%;background:radial-gradient(closest-side,rgba(255,120,50,.38),transparent)}
-#sim{position:relative}a:hover{opacity:.7}
+a:hover{opacity:.7}
 .bar{position:absolute;z-index:3;top:0;left:0;right:0;display:flex}
 .bar a{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;white-space:nowrap}.bar svg{flex:none;width:22px;height:22px;fill:currentColor}
 .bar .look{margin-left:auto}.bar i{font-style:normal}.bar kbd{font:inherit;font-size:13px;line-height:1;padding:4px 7px;border:1.5px solid;border-radius:4px}
@@ -80,23 +72,12 @@ h2{font-size:clamp(32px,4.4vw,60px);font-weight:650;letter-spacing:-.01em}h3{fon
 <div id="fly-in"></div>
 <section class="band" id="trinity"><div class="in"><div class="two">
  <div><h2>Trinity recovers when an engine fails</h2>
- <p>I designed and built Trinity alone: airframe, gimbals, flight computer and flight software. Each of its three engines steers on its own two-axis gimbal.</p>
- <p>I also derived the control algorithm myself. It detects an engine that didn’t light and hands its share of the work to the others. I demonstrated that recovery on the real rocket. This is a simplified 2D model of the same idea.</p>
- <div class="ctl"><button class="main" id="fly">Fly it yourself</button><button id="cut">Cut a motor</button><button id="wind">Gust of wind</button></div>
- <p id="msg" role="status">The autopilot is flying. Try to knock it over.</p>
  <div class="go"><a href="https://youtu.be/A9ZqcneifH0">Watch the video</a><a href="https://github.com/NicolaGhub/TrinityCODE">Read the firmware</a></div></div>
- <div id="simbox"><svg id="sim" viewBox="0 0 600 700" role="img" aria-label="A rocket balancing on three steerable motors">
-  <defs><linearGradient id="hull"><stop stop-color="#fff"/><stop offset=".5" stop-color="#dcdcde"/><stop offset="1" stop-color="#6e6e74"/></linearGradient><linearGradient id="lit" x2="0" y2="1"><stop stop-color="#ff7a33" stop-opacity="0"/><stop offset="1" stop-color="#ff7a33" stop-opacity=".75"/></linearGradient>
-  <linearGradient id="fire" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ff7a3c" stop-opacity="0"/></linearGradient></defs>
-  <g id="rocket"><g id="motors"></g>
-   <path d="M264 418l-46 74v34l50-26z" fill="#e9e9eb"/><path d="M336 418l46 74v34l-50-26z" fill="#55555a"/>
-   <path d="M300 60c30 38 40 84 40 130v320h-80V190c0-46 10-92 40-130z" fill="url(#hull)"/><path d="M260 330h80v180h-80z" fill="url(#lit)"/><path d="M264 418l-46 74v34l50-26zM336 418l46 74v34l-50-26z" fill="url(#lit)"/>
-   <path d="M300 60c22 28 33 60 37.500 94h-75C267 120 278 88 300 60z" fill="#e9e9eb"/><path d="M300 60c22 28 33 60 37.500 94H316c-1-34-6-66-16-94z" fill="#55555a"/>
-   <path d="M260 400h80v14h-80z" fill="#0a0a0a"/><text transform="translate(311 372) rotate(-90)" font-size="33" font-weight="800" fill="#0a0a0a" font-family="Archivo,Arial" style="font-stretch:120%">TRINITY</text></g>
-  <g id="gust" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity="0"><path d="M0 0h90M-30 26h100M10 52h70"/></g></svg></div></div>
+ <div><p>I designed and built Trinity alone: airframe, gimbals, flight computer and flight software. Each of its three engines steers on its own two-axis gimbal.</p>
+ <p>I also derived the control algorithm myself. It detects an engine that didn’t light and hands its share of the work to the others. I demonstrated that recovery on the real rocket.</p></div></div>
  <dl class="num"><div><dt>Engines</dt><dd>3</dd></div><div><dt>Gimbal angles to control</dt><dd>6</dd></div><div><dt>Mass</dt><dd>0.82 kg</dd></div><div><dt>Control loop</dt><dd>1.8 kHz</dd></div></dl>
 </div></section>
-<div id="film"></div>
+<div id="gallery"></div>
 <section class="band" id="redpill"><div class="in two">
  <svg class="sat" viewBox="0 0 440 480" role="img" aria-label="RedPill, a box-shaped satellite 10 centimetres tall and 5 centimetres wide">
   <path d="M130 116l92-40 92 40-92 42z" fill="#f2f2f3"/><path d="M130 116l92 42v252l-92-44z" fill="#8b8b91"/><path d="M314 116l-92 42v252l92-44z" fill="#3d3d42"/>
@@ -131,80 +112,8 @@ h2{font-size:clamp(32px,4.4vw,60px);font-weight:650;letter-spacing:-.01em}h3{fon
 <script type="module">
 import {mountTrinity} from './trinity/trinity.js';
 mountTrinity(document.getElementById('fly-in'),{parts:['launch']});
-mountTrinity(document.getElementById('film'),{parts:['reel','posters']});
+mountTrinity(document.getElementById('gallery'),{parts:['posters']});
 </script>
 <script type="module" src="look.js"></script>
-<script>
-{
-const $=id=>document.getElementById(id),rad=Math.PI/180,LIM=16*rad;
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const X=[-25,25,0];               // motor offsets; the last is drawn in front
-$('motors').innerHTML=X.map(x=>`<g transform="translate(${300+x} 508)"><g class="noz"><path class="fl" d="M-11 18C-20 60-10 120 0 170 10 120 20 60 11 18z" fill="url(#fire)"/><path d="M-8 0H8l7 26H-15z" fill="#3a3a3d"/><path d="M2 0h6l7 26H4z" fill="#77777c"/></g></g>`).join('');
-const noz=[...document.querySelectorAll('.noz')],fl=[...document.querySelectorAll('.fl')];
-const on=[true,true,true];
-let th=0,w=0,I=0,d=0,manual=false,cmd=0,t0=0,best=0,gust=0,gdir=1,fallen=false,key=0,last=0,raf=0,seen=true,said=0;
-const say=s=>{$('msg').textContent=s};
-// th: lean to the right. Exhaust swung right (d>0) pushes the nose right.
-function step(h,t){
-  const n=on.filter(Boolean).length,off=X.reduce((s,x,i)=>s+(on[i]?x:0),0);
-  let want;
-  if(manual){if(key)cmd=Math.max(-1,Math.min(1,cmd+key*3*h));want=cmd*LIM}
-  else{
-    I=Math.max(-.6,Math.min(.6,I+th*h));
-    const torque=-(26*th+9*w+8*I);          // PID on the lean angle
-    want=(torque+off*.2)/(17*n);           // share it among the burning motors
-  }
-  want=Math.max(-LIM,Math.min(LIM,want));
-  d+=(want-d)*Math.min(1,h*(manual?14:22));  // servo lag
-  gust*=Math.exp(-3*h);
-  const a=17*n*Math.sin(d)-off*.2+(manual?1.1:3)*Math.sin(th)+gust*gdir-(manual?.5:.2)*w;
-  w+=a*h;th+=w*h;
-  if(manual&&Math.abs(th)>75*rad){
-    const s=(t-t0)/1000;best=Math.max(best,s);manual=false;fallen=true;
-    say(`You held it for ${s.toFixed(1)} s. Your best is ${best.toFixed(1)} s.`);
-    $('fly').textContent='Try again';
-    on.fill(true);$('cut').textContent='Cut a motor';I=0;gust=0;
-  }
-  if(fallen){w*=.9;th*=Math.exp(-2.5*h);if(Math.abs(th)<.05)fallen=false}
-}
-function draw(t){
-  $('rocket').setAttribute('transform',`translate(${(Math.sin(th)*70).toFixed(1)} ${(Math.sin(t/900)*5).toFixed(1)}) rotate(${(th/rad).toFixed(2)} 300 330)`);
-  noz.forEach((e,i)=>{e.setAttribute('transform',`rotate(${on[i]?(-d/rad).toFixed(2):0})`);
-    fl[i].style.display=on[i]?'':'none';fl[i].setAttribute('transform',`scale(1 ${(1+.09*Math.sin(t/37+i*2)+.05*Math.sin(t/13+i)).toFixed(3)})`)});
-  const g=$('gust');g.setAttribute('opacity',Math.min(.9,gust/6).toFixed(2));
-  g.setAttribute('transform',gdir>0?`translate(${150-gust*8} 170)`:`translate(${450+gust*8} 170) scale(-1 1)`);
-}
-function tick(t){
-  raf=0;const dt=Math.min(.05,(t-last)/1000||0);last=t;
-  for(let i=0;i<4;i++)step(dt/4,t);
-  draw(t);
-  if(manual&&t-said>200){said=t;$('msg').firstChild.nodeValue=`Move left and right to steer the exhaust. ${(Math.max(0,t-t0)/1000).toFixed(0)} s`}
-  run();
-}
-const idle=()=>still&&!manual&&!fallen&&gust<.02&&Math.abs(w)<.002&&Math.abs(th)<.01;
-function run(){if(!raf&&seen&&!idle())raf=requestAnimationFrame(tick)}
-function wake(){if(!raf)last=performance.now();run()}
-$('fly').onclick=()=>{
-  manual=!manual;fallen=false;cmd=0;I=0;
-  if(manual){th=.05;w=0;t0=performance.now();on.fill(true);$('cut').textContent='Cut a motor';$('fly').textContent='Back to autopilot';say('Move left and right to steer the exhaust.')}
-  else{$('fly').textContent='Fly it yourself';say('The autopilot has it again.')}
-  wake();
-};
-$('cut').onclick=()=>{
-  const out=on.indexOf(false);
-  if(out<0){on[Math.random()<.5?0:1]=false;$('cut').textContent='Relight it';if(!manual)say('One motor out. The other two tilt to make up for it.')}
-  else{on.fill(true);$('cut').textContent='Cut a motor';if(!manual)say('All three motors burning.')}
-  if(still)w+=.01;wake();
-};
-$('wind').onclick=()=>{gdir=Math.random()<.5?-1:1;gust=manual?4:11;if(!manual)say('Gust! Watch the nozzles swing to catch it.');wake()};
-const hero=$('simbox');
-const aim=e=>{if(manual&&!e.target.closest('button,a')){const r=$('sim').getBoundingClientRect();cmd=Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/(r.width*.3)))}};
-hero.addEventListener('pointermove',aim);hero.addEventListener('pointerdown',aim);
-addEventListener('keydown',e=>{if(manual&&/^Arrow(Left|Right)$/.test(e.key)){key=e.key==='ArrowLeft'?-1:1;e.preventDefault()}});
-addEventListener('keyup',e=>{if(/^Arrow/.test(e.key)){key=0;cmd=0}});
-const io=new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen)wake()});io.observe(hero);
-draw(0);wake();
-}
-</script>
 </body>
 </html>
