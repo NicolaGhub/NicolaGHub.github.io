@@ -1,0 +1,36 @@
+// Shared by index.html and cozy.html: switches between the two looks and hides the scroll hint.
+// Loaded after the Trinity module, so every section is already in the page.
+const KEY='look-place';
+const link=document.querySelector('.look');
+const sections=()=>[...document.querySelectorAll('main section[id],footer')];
+
+// Remember the section and how far into it the visitor is: the two looks have different heights.
+function leave(){
+  const s=sections().filter(e=>e.getBoundingClientRect().top<=1).pop();
+  if(!s)return;
+  const r=s.getBoundingClientRect();
+  try{sessionStorage.setItem(KEY,JSON.stringify([s.id,-r.top/r.height]))}catch{}
+}
+function arrive(){
+  let place;
+  try{place=JSON.parse(sessionStorage.getItem(KEY));sessionStorage.removeItem(KEY)}catch{}
+  if(!place)return;
+  const s=place[0]?document.getElementById(place[0]):document.querySelector('footer');
+  if(!s)return;
+  const go=()=>{const r=s.getBoundingClientRect();scrollTo({top:scrollY+r.top+place[1]*r.height,behavior:'instant'})};
+  go();
+  // Fonts change the height of the text above, so settle once more unless the visitor has moved.
+  const at=scrollY;
+  document.fonts.ready.then(()=>{if(Math.abs(scrollY-at)<2)go()});
+}
+arrive();
+
+link.addEventListener('click',e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey)leave()});
+addEventListener('keydown',e=>{
+  if(e.key?.toLowerCase()!=='c'||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.target.closest?.('input,textarea,select,[contenteditable]')||document.querySelector('dialog[open]'))return;
+  link.click();
+});
+
+const seen=()=>document.documentElement.classList.toggle('scrolled',scrollY>20);
+addEventListener('scroll',seen,{passive:true});seen();
