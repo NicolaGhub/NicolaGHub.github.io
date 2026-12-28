@@ -54,7 +54,7 @@ The page loads the typefaces.
 - No parent of the container may have `overflow: hidden`, or the scene stops staying in place. `overflow: clip` is fine.
 - `launch-pad-v2.bin` uses the rocket's vertex format, in metres. The rocket starts on its holder; the lift is taken out again as it climbs.
 - `launch-plants.bin` holds 16 bytes per plant or tuft of leaves: position in cm (3 × int16), width and height (2 × uint8, / 20 = metres), normal (3 × int8), kind (0 leaves, 1 stalk, 2 post), colour (3 × uint8), seed.
-- The end of the flight: the two nose halves swing open on their hinges at 2.85 s, the parachute comes out folded, fills from the crown and pulls the cord tight at about 4.7 s. Times come from the ground video. The linkage that opens the nose is not drawn, and the halves stay attached.
+- The end of the flight: the two nose halves swing open on their hinges at 2.85 s, the parachute comes out folded, fills from the crown and pulls the cord tight at about 4.7 s. Times come from the ground video. The linkage that opens the nose is not drawn. The halves then come off: set `SHED` to `Infinity` in `launch-flower.js` to keep them attached. The full canopy has the proportions of the real one: 0.8 m wide, 0.29 m deep.
 - After the nose opens the measured spin is faster than playback can show, so the module smooths and slows the attitude it draws. The data files are untouched, and so is the path.
 - One second after liftoff the firmware commands a quarter turn about the long axis. The climb is slower there, the drone comes closer and an arc shows the measured roll, counted from liftoff (about 93° at its peak). With `prefers-reduced-motion` the drone does not move in.
 - Smoke and flames are decoration. The flames stop at the deck of the pad.
