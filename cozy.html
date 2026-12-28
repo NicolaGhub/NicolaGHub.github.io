@@ -10,10 +10,11 @@
 <meta property="og:description" content="I build rockets that steer themselves. Try to balance one.">
 <meta name="theme-color" content="#f1e6d3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b9502f'/%3E%3Cpath d='M16 4c5 5 5 11 5 17H11c0-6 0-12 5-17z' fill='%23fff'/%3E%3Cpath d='M13 22h6l-3 7z' fill='%23ffb35c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="trinity/trinity.css">
 <style>
 @font-face{font-family:Fraunces;src:url(fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Newsreader;src:url(fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
-:root{color-scheme:light;--bg:#f1e6d3;--deep:#17100c;--ink:#2b1e17;--line:rgba(43,30,23,.28);--head:Fraunces,Georgia,serif;--body:Newsreader,Georgia,serif;--num:600 clamp(36px,5vw,66px) var(--head)}
+:root{color-scheme:light;--bg:#f1e6d3;--deep:#000;--tr-ink:#f6ead6;--tr-head:Fraunces,Georgia,serif;--tr-body:Newsreader,Georgia,serif;--tr-case:none;--ink:#2b1e17;--line:rgba(43,30,23,.28);--head:Fraunces,Georgia,serif;--body:Newsreader,Georgia,serif;--num:600 clamp(36px,5vw,66px) var(--head)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip}
@@ -28,19 +29,12 @@ p{margin:0;max-width:60ch}a{color:inherit;text-underline-offset:.25em}
 .fork svg{grid-column:1/-1;width:100%;height:clamp(90px,17svh,170px);display:block}
 .fork path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .fork a{display:flex;align-items:center;justify-content:center;min-height:56px;text-decoration:none}
-#launch{position:relative;height:230vh;background:var(--deep)}
-#view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-#map{position:absolute;max-width:none;aspect-ratio:4/3;will-change:transform}
-#sky,#fade{position:absolute;inset:0;width:100%;height:100%}
-#fade{background:var(--deep);opacity:0;pointer-events:none}
-#cap{position:absolute;z-index:2;left:max(5vw,18px);top:max(5vw,28px);max-width:440px}
-#cap p{margin:12px 0 18px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
 .two p{margin-top:20px}
 #simbox{position:relative;touch-action:pan-y}
 #sim{display:block;width:100%;height:min(78svh,700px)}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-button{min-height:48px;padding:0 20px;font:inherit;font-weight:600;line-height:1;cursor:pointer}
+#trinity button{min-height:48px;padding:0 20px;font:inherit;font-weight:600;line-height:1;cursor:pointer}
 #msg{min-height:3.1em;margin-top:14px;font-variant-numeric:tabular-nums}
 .go{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:16px}.go a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
 .num{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:clamp(40px,6vw,72px) 0 0}
@@ -53,14 +47,14 @@ ul{list-style:none;margin:0;padding:0}
 footer .go{font-size:20px}
 @keyframes draw{from{clip-path:inset(-4px -4px 100%)}to{clip-path:inset(-4px)}}
 .fork svg{overflow:visible;animation:draw 1s ease-out both}
-@media(max-width:760px){.two,.rows li{grid-template-columns:minmax(0,1fr)}.num{grid-template-columns:repeat(2,minmax(0,1fr))}#sim{height:480px}#cap{top:auto;bottom:22px}#cap p{margin:6px 0 12px}}
+@media(max-width:760px){.two,.rows li{grid-template-columns:minmax(0,1fr)}.num{grid-template-columns:repeat(2,minmax(0,1fr))}#sim{height:480px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fork svg{animation:none}}
 body{font-size:19px;line-height:1.5}
 h1,h2,h3{font-variation-settings:"SOFT" 100}
 h1{font-size:clamp(50px,11vw,164px);font-weight:600;letter-spacing:-.035em;line-height:.95}
 h2{font-size:clamp(34px,4.8vw,62px);font-weight:600;letter-spacing:-.02em}h3{font-size:23px;font-weight:600;line-height:1.2}
 /* paper grain, over everything */
-body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;opacity:.2;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .12 0 0 0 1.500 -.5'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;opacity:.12;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .12 0 0 0 1.500 -.5'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E")}
 #top{padding-bottom:190px}
 .hills{position:absolute;left:0;bottom:-1px;width:100%;height:210px;pointer-events:none}
 .fork path{stroke:#8a4a32;stroke-width:3}
@@ -68,17 +62,14 @@ body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;opac
 .fork a::before{content:"";position:absolute;top:8px;left:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:var(--bg)}
 .fork a:nth-of-type(1){background:#b9502f;transform:rotate(-3deg)}.fork a:nth-of-type(2){background:#4d6a72;transform:rotate(1.5deg)}.fork a:nth-of-type(3){background:#666c3f;transform:rotate(-1deg)}
 .fork a:hover{transform:rotate(0) translateY(3px)}
-#view{background:#b9653f}
-#map{border:12px solid #fbf0dc;box-shadow:0 26px 0 #7c3d22}
-#cap{color:#fff4e0}
-button{background:#fbf0dc;color:#2b1e17;border:0;border-radius:9px 12px 8px 13px;box-shadow:3px 4px 0 rgba(0,0,0,.35)}
-button.main{background:#e2a03f}button:hover{transform:translate(1px,2px);box-shadow:2px 2px 0 rgba(0,0,0,.35)}
+#trinity button{background:#fbf0dc;color:#2b1e17;border:0;border-radius:9px 12px 8px 13px;box-shadow:3px 4px 0 rgba(0,0,0,.35)}
+#trinity button.main{background:#e2a03f}#trinity button:hover{transform:translate(1px,2px);box-shadow:2px 2px 0 rgba(0,0,0,.35)}
 #trinity{background:var(--deep);color:#f6ead6}
 #simbox::before{content:"";position:absolute;left:50%;top:50%;width:min(94%,480px);aspect-ratio:1;transform:translate(-50%,-50%);background:#b9653f;border-radius:49% 51% 50% 50%/51% 49% 52% 48%}
 #sim{position:relative}
 #redpill{background:#cf7650}#papers{background:#c3c39a}footer.band{background:#2b1e17;color:#f6ead6}
 .tear{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:30px;display:block}
-@media(max-width:760px){#map{border-width:7px;box-shadow:0 12px 0 #7c3d22}.hills{height:130px}#top{padding-bottom:130px}}
+@media(max-width:760px){.hills{height:130px}#top{padding-bottom:130px}}
 </style>
 </head>
 <body>
@@ -89,12 +80,7 @@ button.main{background:#e2a03f}button:hover{transform:translate(1px,2px);box-sha
  <nav class="fork" aria-label="Find me on"><svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M150 0C148 20 153 40 150 60"/><path d="M150 5C146 38 58 14 50 60"/><path d="M150 5C156 40 238 12 250 60"/></svg><a href="https://www.youtube.com/@nicola_gaiani">YouTube</a><a href="https://www.linkedin.com/in/nicola-gaiani/">LinkedIn</a><a href="https://github.com/NicolaGhub">GitHub</a></nav>
  <svg class="hills" viewBox="0 0 1440 210" preserveAspectRatio="none" aria-hidden="true"><path d="M0 96c130-62 260-58 420-10s300 20 470-26 330-20 550 44v106H0z" fill="#8c7152" fill-opacity=".35"/><path d="M0 86c130-62 260-58 420-10s300 20 470-26 330-20 550 44v116H0z" fill="#e3b877"/><path d="M0 146c210-56 380-30 560-4s330 22 480-20 270-24 400 8v80H0z" fill="#6a4a30" fill-opacity=".35"/><path d="M0 136c210-56 380-30 560-4s330 22 480-20 270-24 400 8v90H0z" fill="#8d9364"/><path d="M0 186c240-34 520-30 760-12s470 6 680-16v52H0z" fill="#b9653f"/></svg>
 </section>
-<section id="launch"><div id="view">
- <img id="map" src="map-cozy.svg" alt="Placeholder terrain map">
- <canvas id="sky" role="img" aria-label="A rocket lifts off from the map, reaches its highest point and comes down under a parachute"></canvas>
- <div id="cap"><h2>Launch day</h2><p>Placeholder map and flight path. The real launch site is on its way.</p><button id="again">Launch again</button></div>
- <div id="fade"></div>
-</div></section>
+<div id="fly-in"></div>
 <section class="band" id="trinity"><div class="in"><div class="two">
  <div><h2>Trinity recovers when an engine fails</h2>
  <p>I designed and built Trinity alone: airframe, gimbals, flight computer and flight software. Each of its three engines steers on its own two-axis gimbal.</p>
@@ -113,6 +99,7 @@ button.main{background:#e2a03f}button:hover{transform:translate(1px,2px);box-sha
   <g id="gust" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity="0"><path d="M0 0h90M-30 26h100M10 52h70"/></g></svg></div></div>
  <dl class="num"><div><dt>Engines</dt><dd>3</dd></div><div><dt>Gimbal angles to control</dt><dd>6</dd></div><div><dt>Mass</dt><dd>0.82 kg</dd></div><div><dt>Control loop</dt><dd>1.8 kHz</dd></div></dl>
 </div></section>
+<div id="film"></div>
 <section class="band" id="redpill"><svg class="tear" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40L0 14L27 23L41 20L60 22L85 14L95 25L113 24L122 19L146 16L175 25L185 13L205 25L222 14L240 11L253 17L273 13L287 13L305 13L315 20L335 17L348 21L375 8L391 16L415 18L433 16L456 8L478 16L504 10L526 3L540 13L558 4L578 11L601 6L619 8L645 8L662 8L672 2L695 15L717 7L730 9L759 13L779 15L793 11L822 13L841 9L861 19L871 17L897 19L921 19L941 16L959 10L987 18L1000 17L1019 16L1035 19L1057 20L1076 13L1090 15L1111 25L1137 24L1163 17L1190 22L1200 13L1210 23L1224 14L1246 17L1256 14L1277 14L1291 21L1310 15L1329 11L1346 16L1359 11L1387 16L1400 17L1426 8L1436 9L1440 14V40z" fill="#cf7650"/></svg><div class="in two">
  <svg class="sat" viewBox="0 0 440 480" role="img" aria-label="RedPill, a box-shaped satellite 10 centimetres tall and 5 centimetres wide"><circle cx="220" cy="240" r="205" fill="#dc8a63"/><path transform="translate(14 14)" d="M130 116l92-40 92 40v250l-92 44-92-44z" fill="#5a2415" fill-opacity=".4"/>
   <path d="M130 116l92-40 92 40-92 42z" fill="#fbf0dc"/><path d="M130 116l92 42v252l-92-44z" fill="#e6bd85"/><path d="M314 116l-92 42v252l92-44z" fill="#b9874f"/>
@@ -144,7 +131,11 @@ button.main{background:#e2a03f}button:hover{transform:translate(1px,2px);box-sha
 </ul></div></section>
 </main>
 <footer class="band"><svg class="tear" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40L0 10L25 13L53 12L82 3L101 16L123 16L135 11L149 12L170 5L183 10L212 17L224 18L236 16L247 8L275 12L288 23L316 14L345 19L368 14L397 22L426 25L441 18L454 15L464 17L486 13L509 18L525 24L544 17L563 22L573 26L583 23L609 12L635 16L656 10L666 12L695 12L720 21L749 12L765 14L790 7L815 16L842 4L871 4L887 11L915 7L944 9L959 6L972 2L984 11L1014 3L1024 15L1044 7L1058 9L1085 8L1103 2L1131 3L1150 14L1162 13L1191 13L1216 6L1235 7L1261 10L1280 21L1307 21L1325 15L1350 16L1365 15L1377 15L1407 24L1429 18L1440 14V40z" fill="#2b1e17"/></svg><div class="in"><h2>Let’s talk</h2><div class="go"><a href="https://www.linkedin.com/in/nicola-gaiani/">LinkedIn</a><a href="https://www.youtube.com/@nicola_gaiani">YouTube</a><a href="https://github.com/NicolaGhub">GitHub</a></div></div></footer>
-<script src="launch.js"></script>
+<script type="module">
+import {mountTrinity} from './trinity/trinity.js';
+mountTrinity(document.getElementById('fly-in'),{parts:['launch']});
+mountTrinity(document.getElementById('film'),{parts:['reel','posters']});
+</script>
 <script>
 {
 const $=id=>document.getElementById(id),rad=Math.PI/180,LIM=16*rad;

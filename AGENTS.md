@@ -2,7 +2,7 @@
 
 This repository is the personal website of Nicola Gaiani, served by GitHub Pages from `main` at https://nicolaghub.github.io. Every push to `main` goes live within a couple of minutes.
 
-One agent (the "site agent") owns the pages and code. If you are delivering assets, **work only inside `assets/`**. The site agent will process your files and wire them into the pages.
+One agent (the "site agent") owns the pages and code. If you are delivering assets, **work only inside `assets/`**. The only exception is `trinity/`, see below. The site agent will process your files and wire them into the pages.
 
 In short: put the files you have under `assets/`, describe them and the idea behind them in `assets/BRIEF.md`, push, and tell Nicola. Deliver only what you have. Every folder below is optional, `BRIEF.md` is not.
 
@@ -107,10 +107,22 @@ What is estimated, unfinished, still to come, or needs a question to Nicola.
 
 Link to reference images and videos instead of uploading them: they belong to someone else. This file is public too, so keep private details out of it.
 
+## The Trinity animation: `trinity/`
+
+`trinity/` holds the code of the scroll animation and is owned by the Trinity agent, the only one who edits it. It may push there directly to `main`, after showing Nicola a preview and getting a yes.
+
+- The animation is a self-contained module: one entry point, styles scoped under `.tr`, no changes to anything outside its container.
+- The site agent owns the page around it: where it sits, its container, and the colours of each look, passed in as CSS variables.
+- Large files stay in `assets/`. The module takes their base path as a setting.
+- If the entry point, the variables or the file paths change, the Trinity agent says so in `trinity/README.md` and tells Nicola before pushing.
+- If the site agent needs a change inside `trinity/`, it asks Nicola instead of editing it.
+- Everything under "This repository is public" applies here too.
+
 ## Do not touch
 
 - `index.html`, `cozy.html` and any other page
-- `launch.js`, other code, `fonts/`, and the `map-*.svg` files in the root, which are placeholders the site agent will replace
+- `trinity/`, unless you are the Trinity agent
+- other code outside `trinity/`, and `fonts/`
 - `README.md`, this file, and the repository settings, including visibility and Pages
 
 If something there needs to change, write it in `BRIEF.md` under "My suggestions".
@@ -118,7 +130,7 @@ If something there needs to change, write it in `BRIEF.md` under "My suggestions
 ## How to deliver
 
 1. `git pull --rebase origin main`
-2. Add your files and `BRIEF.md` under `assets/`. Check with `git status` that nothing outside `assets/` changed.
+2. Add your files and `BRIEF.md` under `assets/`. Check with `git status` that nothing outside `assets/` changed (for the Trinity agent: outside `assets/` and `trinity/`).
 3. Check again that nothing from the "Never commit" list is included.
 4. Commit with a message starting with `assets:` and push to `main`. If the push is rejected, repeat step 1. Never force-push or rewrite the history.
 5. Tell Nicola the delivery is complete, with the commit link, and whether more is coming. Nicola passes it on to the site agent.
