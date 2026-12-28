@@ -30,7 +30,11 @@ posters:{html:assets=>`<section class="tr tr-posters" id="posters"><div class="b
 </div></div><dialog aria-label="Poster"><img alt=""><div><h3></h3><p></p><div class="ctl"><button type="button" class="prev" aria-label="Previous poster">←</button><button type="button" class="next" aria-label="Next poster">→</button><button type="button" class="shut">Close</button></div></div></dialog></section>`,mount:mountPosters},
 };
 
+// parts that pages may still ask for, but that are not shown for now
+const PAUSED=['reel'];
+
 export function mountTrinity(container,{parts=['launch','reel','posters'],assets='assets/'}={}){
+  parts=parts.filter(p=>!PAUSED.includes(p));
   container.innerHTML=parts.map(p=>PARTS[p].html(assets)).join('');
   return parts.map((p,i)=>PARTS[p].mount(container.children[i],{assets}));
 }

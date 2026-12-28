@@ -20,7 +20,7 @@ mountTrinity(document.querySelector('#fly-in'), {parts: ['launch'], assets: 'ass
 |---|---|
 | `trinity.js` | entry point and the markup of every part |
 | `launch-flower.js` | `launch`: the flight that draws the flower, WebGL 2 |
-| `reel-scroll.js` | `reel`: the film moved by scrolling |
+| `reel-scroll.js` | `reel`: the film moved by scrolling. Paused at Nicola's request until it is redrawn in code: `mountTrinity` skips it, so pages need no change |
 | `posters.js` | `posters`: poster row and mission patch |
 | `trinity.css` | styles of all parts, scoped under `.tr` |
 
