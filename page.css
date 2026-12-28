@@ -3,6 +3,9 @@
 /* The launch module moves with scrolling. Here it sits in a clipped box that page.js scrolls, so it plays by itself. */
 #fly-in{position:absolute;inset:0;overflow:hidden}
 #fly-in .say{display:none}
+/* The field is bright: darken it behind the name, the links and the row at the bottom. */
+#top::before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 75% at 0 0,rgba(0,0,0,.82),rgba(0,0,0,.55) 45%,transparent),linear-gradient(rgba(0,0,0,.6),transparent 22%),radial-gradient(ellipse 16% 22% at 50% 100%,rgba(0,0,0,.75),transparent)}
+#work{position:relative;z-index:2}
 #top .intro{position:absolute;z-index:2;left:max(5vw,18px);right:max(5vw,18px);top:clamp(96px,15svh,150px);pointer-events:none}
 #top h1{font-size:clamp(40px,6vw,96px)}
 #top .intro p{margin-top:14px;font-size:clamp(18px,1.6vw,22px);max-width:34ch;text-wrap:balance;text-shadow:0 0 12px #000,0 0 4px #000}
@@ -36,6 +39,7 @@
 @media(max-width:900px){.card,.card.big{grid-column:span 3}}
 @media(max-width:760px){
  /* the flight moves down, clear of the name */
+ #top::before{background:linear-gradient(#000 27%,rgba(0,0,0,.45) 42%,transparent 55%,transparent 76%,rgba(0,0,0,.75))}
  #fly-in{top:27svh;bottom:-27svh}#fly-in::after{content:"";position:absolute;z-index:1;inset:0 0 auto;height:90px;background:linear-gradient(#000,transparent)}
  #fly-in dl,#fly-in .tag{display:none}
  .card[open] summary{grid-template-columns:minmax(0,1fr)}
