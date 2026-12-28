@@ -245,15 +245,22 @@ function smoke(t,lit,night,fire,front){const L=[],age0=t+.45*lit,dim=(1-ss(.25,.
   return L}
 // ---------- scroll position -> flight time
 const T0=.05,TA=.439,T1=.70,T2=.9,TF=4.9;
-const time=p=>{if(p<T0)return 0;if(p<TA)return 4.35*Math.pow((p-T0)/.61,.94);if(p<T1){const x=(p-TA)/(T1-TA);return lerp(NOSE,TF,x)}if(p<T2){const x=(p-T1)/(T2-T1);return TF+(LAND-TF)*(.06*x+.94*(x<.15?x*x/.3:x-.075)/.925)}return LAND};
+// the climb gives more scroll to the roll: one second after liftoff the firmware asks for a quarter turn (main.c, target_gyro[2])
+const ROLL=1.09,climb=(()=>{const n=400,c=[0];for(let i=0;i<n;i++){const t=(i+.5)/n*NOSE;c.push(c[i]+.93+.12*t/NOSE+2.4*Math.exp(-(((t-ROLL)/.2)**2)))}return c.map(v=>v/c[n])})();
+const time=p=>{if(p<T0)return 0;if(p<TA){const x=(p-T0)/(TA-T0);let a=0,b=climb.length-1;while(b-a>1){const c=a+b>>1;climb[c]<=x?a=c:b=c}return(a+(x-climb[a])/(climb[b]-climb[a]))/(climb.length-1)*NOSE}if(p<T1){const x=(p-TA)/(T1-TA);return lerp(NOSE,TF,x)}if(p<T2){const x=(p-T1)/(T2-T1);return TF+(LAND-TF)*(.06*x+.94*(x<.15?x*x/.3:x-.075)/.925)}return LAND};
 let accent=[1,.17,.07,0],dark=[0,0,0];
 function theme(){const st=getComputedStyle(root),x=document.createElement('canvas').getContext('2d',{willReadFrequently:true}),rgb=n=>{const v=st.getPropertyValue(n).trim();if(!v||!CSS.supports('color',v))return null;x.clearRect(0,0,1,1);x.fillStyle=v;x.fillRect(0,0,1,1);return[...x.getImageData(0,0,1,1).data].slice(0,3).map(c=>c/255)};
   const a=rgb('--tr-accent');accent=a?[...a,1]:[1,.17,.07,0];dark=rgb('--tr-bg')||[0,0,0];dirty=true}
 let Wd=1,Hd=1,dpr=1,dirty=true;
 const tags=[['.t-out',2.34],['.t-top',3.6],['.t-land',LAND]].map(([s,t])=>[q(s),t]),hud={t:q('.h-t'),z:q('.h-z'),v:q('.h-v')},steps=[...root.querySelectorAll('[data-from]')];
+// the roll since liftoff, in degrees, measured about the body axis
+const turned=(()=>{const T=[];let k=0,b=0;for(const f of F){if(f[0]>2)break;let a=2*Math.atan2(f[7],f[4])*180/Math.PI;while(a+k-b>180)k-=360;while(a+k-b<-180)k+=360;b=a+k;T.push([f[0],b])}return t=>{const[a,b,f]=pick(T,t);return lerp(a[1],b[1],f)}})();
+const mark=document.createElement('div');mark.className='tag t-roll';mark.innerHTML='<b></b>90° commanded';mark.style.opacity=0;q('.stage').append(mark);const deg=mark.firstChild;
 function draw(){
   const p=pos,t=time(p),o=state(t),night=ss(.2,.6,p),lift=HOLD*(1-ss(.24,.5,p)),rise=ss(.32,.7,p),wide=Wd/dpr>800,h=Hd/dpr,w=Wd/dpr;
-  const sp=wide?Math.min(h/112,w/118):Math.min(h/160,w/62),foc=sp*DIST*dpr,org=[Wd*(wide?.62:.5),Hd*(wide?.455:.58)],fs=sp*dpr/K; // sp: px per metre at the pad
+  const near1=ss(.62,.92,t)*(1-ss(1.42,1.95,t)),sp0=wide?Math.min(h/112,w/118):Math.min(h/160,w/62),sp=sp0*(calm?1:1+1.5*near1),foc=sp*DIST*dpr,org=[Wd*(wide?.62:.5),Hd*(wide?.455:.58)],fs=sp*dpr/K; // sp: px per metre at the pad
+  // the drone comes closer for the roll: the rocket slides towards the middle of the free space while it grows
+  if(!calm&&near1>0){const v=add(o.p,[0,0,1],ARM+lift*Math.exp(-o.p[2]/(HOLD*1.25))),d=add(v,CAM,-1),z=-dot(W,d),x=dot(R,d)/z,y=dot(U,d)/z,f0=sp0*DIST*dpr,X0=org[0]+f0*x,Y0=org[1]+f0*y;org[0]=lerp(X0,Wd*(wide?.62:.5),near1)-foc*x;org[1]=lerp(Y0,Hd*(wide?.5:.6),near1)-foc*y}
   const com=P=>{gl.useProgram(P.p);const u=P.u;gl.activeTexture(gl.TEXTURE0);if(u.D){gl.bindTexture(gl.TEXTURE_2D,dTex);gl.uniform1i(u.D,0)}for(const[n,v]of[['R',R],['U',U],['W',W],['cam',CAM],['Fh',FH],['Rh',RH]])if(u[n])gl.uniform3fv(u[n],v);if(u.res)gl.uniform2f(u.res,Wd,Hd);if(u.org)gl.uniform2fv(u.org,org);if(u.foc)gl.uniform1f(u.foc,foc);if(u.head)gl.uniform1f(u.head,t);if(u.amp)gl.uniform1f(u.amp,amp);if(u.ac)gl.uniform4fv(u.ac,accent);if(u.dark)gl.uniform3fv(u.dark,dark);if(u.lift)gl.uniform1f(u.lift,lift);return u};
   const at=[o.p[0],o.p[1],o.p[2]+lift*Math.exp(-o.p[2]/(HOLD*1.25))+rise*relief(o.p)*Math.exp(-Math.max(o.p[2],0)/7)];
   const Q=rot(o.q),fr=t>HOLDT?calmT(t):null,X=fr?fr.X:Q(1,0,0),Y=fr?fr.Y:Q(0,1,0),Z=fr?fr.Z:Q(0,0,1),small=ss(2.55,3.6,t),sw=lerp(SC,8.5,small),sc=sw*SIZE,up=lerp(ARM0,.367,small)*sw,cm=add(add(at,[0,0,1],up),Z,-ARM0*(sw-sc)),loc=(x,y,z)=>add(add(add(cm,X,x*sc),Y,y*sc),Z,(z-.305)*sc);
@@ -274,7 +281,7 @@ function draw(){
   // smoke at half size, behind the flower
   const puffs=(L,w,h,k)=>{const u=com(Pq),o2=org.map(v=>v*k);gl.uniform2f(u.res,w,h);gl.uniform2fv(u.org,o2);gl.uniform1f(u.foc,foc*k);gl.uniform3fv(u.sun,SUN);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);L.sort((a,b)=>dot(a,W)-dot(b,W));gl.bindVertexArray(vQ);gl.bindBuffer(gl.ARRAY_BUFFER,bQ);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(L.flat()),gl.DYNAMIC_DRAW);gl.drawArraysInstanced(gl.TRIANGLES,0,6,L.length);gl.disable(gl.BLEND)};
   const S2=target('m',Math.max(Wd>>1,1),Math.max(Hd>>1,1),[gl.RGBA8,gl.UNSIGNED_BYTE]),cloud=smoke(t,lit,night,on,false);gl.bindFramebuffer(gl.FRAMEBUFFER,S2.f);gl.viewport(0,0,S2.w,S2.h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);if(cloud.length)puffs(cloud,S2.w,S2.h,S2.w/Wd);
-  const HL=target('h',S2.w,S2.h);if(night>.15){const key=[Wd,Hd,view,night,rise].join();if(key!==hills){hills=key;gl.bindFramebuffer(gl.FRAMEBUFFER,HL.f);u=com(Ph);gl.uniform2f(u.res,HL.w,HL.h);gl.uniform2fv(u.org,org.map(v=>v*HL.w/Wd));gl.uniform1f(u.foc,foc*HL.w/Wd);gl.uniform1f(u.night,night);gl.uniform1f(u.rise,rise);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,eTex);gl.uniform1i(u.E,1);gl.bindVertexArray(vE);gl.drawArrays(gl.TRIANGLES,0,3)}}
+  const HL=target('h',S2.w,S2.h);if(night>.15){const key=[Wd,Hd,view,night,rise,sp].join();if(key!==hills){hills=key;gl.bindFramebuffer(gl.FRAMEBUFFER,HL.f);u=com(Ph);gl.uniform2f(u.res,HL.w,HL.h);gl.uniform2fv(u.org,org.map(v=>v*HL.w/Wd));gl.uniform1f(u.foc,foc*HL.w/Wd);gl.uniform1f(u.night,night);gl.uniform1f(u.rise,rise);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,eTex);gl.uniform1i(u.E,1);gl.bindVertexArray(vE);gl.drawArrays(gl.TRIANGLES,0,3)}}
   // 3. ground and tone; the rocket's shadow falls on the field
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,Wd,Hd);u=com(Pt);[[A.t,u.A],[FB.d.t,u.B],[night<1?FB.s.t:A.t,u.P],[S2.t,u.S],[HL.t,u.N]].forEach(([t,l],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(l,i)});
   const sun=SUN,drop=v=>add(v,sun,-Math.max(v[2],0)/sun[2]),a=drop(loc(0,0,-.03)),b=drop(loc(0,0,.86)),gone=ss(T2,T2+.07,p),al=1-gone;
@@ -282,6 +289,11 @@ function draw(){
   // 4. rocket, parachute, descent path
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
   if(t>TF){let c=null;const e=Math.min(t,LAND);for(let i=0,s=TF;s<=e;s+=.35,i++){const v=state(s),d=add(v.p,[0,0,1],.367*8.5+rise*relief(v.p)*Math.exp(-Math.max(v.p[2],0)/7));if(c&&i%2)seg(c,d,[1,1,1],.5,1.3*dpr);c=d}}
+  // the roll, drawn as an arc around the body from where it pointed at liftoff to where it points now
+  const arc=ss(.8,.95,t)*(1-ss(1.5,1.75,t)),ring=side=>{const a1=turned(t)*Math.PI/180,rr=.23,zz=.44,P=g=>loc(rr*c_(g-a1),rr*s_(g-a1),zz),put=(a,b,c,al,wd)=>{const m=add(P((a+b)/2),loc(0,0,zz),-1);if((dot(m,W)>0)===side)seg(P(a),P(b),c,al*arc,wd*dpr)};
+    for(let i=0;i<48;i++)put(i/48*2*Math.PI,(i+1)/48*2*Math.PI,[.8,.8,.8],.5,1.3);const n=Math.max(1,Math.ceil(Math.abs(a1)*14));for(let i=0;i<n;i++)put(a1*i/n,a1*(i+1)/n,[1,.27,.06],1,6.5);
+    for(const[g,c,wd]of[[0,[1,1,1],2.2],[a1,[1,.27,.06],3.6]]){const e=P(g),b=loc(.05*c_(g-a1),.05*s_(g-a1),zz);if((dot(add(e,b,-1),W)>0)===side)seg(b,e,c,arc,wd*dpr)}flush()};
+  if(arc>0)ring(false);{const d=project(loc(0,0,.44));deg.textContent=`Rolled ${Math.max(0,turned(t)).toFixed(0)}°`;mark.style.opacity=arc;mark.style.transform=`translate(${Math.min(d[0]+(.23*sc*sp+14),w-142)}px,${d[1]+(wide?0:.13*sc*sp+16)}px) translate(0,-50%)`}
   // nose, cord, lines: the cord leaves the open nose, the eight lines leave a knot on it
   const swing=ss(NOSE-.1,NOSE+.12,t)*.98,out=ss(NOSE-.02,NOSE+.13,t),op=fill(t),tight=1-.55*slack(t),nose=loc(0,0,.735),D=fr?fr.D:Z,far=(a,q=nose)=>add(q,D,a*sc),knot=.69*out*tight,cc=[.86,.86,.86];
   if(out>0&&al>0){if(Math.abs(puff-op)>1e-3){puff=op;canopy(op);gl.bindBuffer(gl.ARRAY_BUFFER,bD);gl.bufferSubData(gl.ARRAY_BUFFER,0,DB)}}
@@ -294,6 +306,7 @@ function draw(){
     for(const[g,from,n]of[[GREY+Math.PI,nR-SHB-SHG,SHB],[GREY,nR-SHG,SHG]]){const e=add(X.map(v=>v*c_(g)),Y,s_(g)),f=add(X.map(v=>v*-s_(g)),Y,c_(g)),c=c_(swing),k=s_(swing),e2=add(e.map(v=>v*c),Z,-k),z2=add(Z.map(v=>v*c),e,k),X2=add(e2.map(v=>v*c_(g)),f,-s_(g)),Y2=add(e2.map(v=>v*s_(g)),f,c_(g)),P=[.036,.714-.305],pv=add(add(cm,e,P[0]*sc),Z,P[1]*sc);
       gl.uniform3fv(u.X,X2);gl.uniform3fv(u.Y,Y2);gl.uniform3fv(u.Z,z2);gl.uniform3fv(u.cm,add(add(pv,e2,-P[0]*sc),z2,-P[1]*sc));gl.drawArrays(gl.TRIANGLES,from,n)}
     if(out>.01){gl.uniform1f(u.fire,0);gl.uniform1f(u.cloth,1);gl.uniform3fv(u.cm,far(top+.305*out));gl.uniform3fv(u.X,DX.map(v=>v*out));gl.uniform3fv(u.Y,DY.map(v=>v*out));gl.uniform3fv(u.Z,D.map(v=>v*out));gl.bindVertexArray(vD);gl.drawArrays(gl.TRIANGLES,0,DN);gl.uniform1f(u.cloth,0)}gl.disable(gl.DEPTH_TEST)}
+  if(arc>0)ring(true);
   // the near side of the cloud passes in front of the tail
   if(t<1.3&&lit>0){const c=add(cm,Z,-ARM0*sc),L=smoke(t,lit,night,on,true).filter(a=>dot(a,W)>dot(c,W)+.5);for(const a of L)a[4]*=.8*(1-ss(.35,1.2,t));if(L.length)puffs(L,Wd,Hd,1)}
   // text

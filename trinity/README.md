@@ -56,6 +56,7 @@ The page loads the typefaces.
 - `launch-plants.bin` holds 16 bytes per plant or tuft of leaves: position in cm (3 × int16), width and height (2 × uint8, / 20 = metres), normal (3 × int8), kind (0 leaves, 1 stalk, 2 post), colour (3 × uint8), seed.
 - The end of the flight: the two nose halves swing open on their hinges at 2.85 s, the parachute comes out folded, fills from the crown and pulls the cord tight at about 4.7 s. Times come from the ground video. The linkage that opens the nose is not drawn, and the halves stay attached.
 - After the nose opens the measured spin is faster than playback can show, so the module smooths and slows the attitude it draws. The data files are untouched, and so is the path.
+- One second after liftoff the firmware commands a quarter turn about the long axis. The climb is slower there, the drone comes closer and an arc shows the measured roll, counted from liftoff (about 93° at its peak). With `prefers-reduced-motion` the drone does not move in.
 - Smoke and flames are decoration. The flames stop at the deck of the pad.
 - The ground after dark is the cost surface with real relief, drawn at half resolution.
 - What is real: the flight. The ground is a photo stitched from the onboard video. Plants stand where the photo shows them, but shapes and most heights are estimated. The rocket and its pad are drawn 23 times larger, its sway 28 times. Beyond 140 m from the pad the ground is a mirrored copy, not the real surroundings.
