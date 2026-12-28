@@ -28,7 +28,8 @@ mountTrinity(document.querySelector('#fly-in'), {parts: ['launch'], assets: 'ass
 
 | Variable | Default | |
 |---|---|---|
-| `--tr-bg` | `#000` | background. The launch and the film are drawn on black |
+| `--tr-bg` | `#000` | background, and the ground of the launch after dark. Keep it dark: the flower is made of light. The film is drawn on black |
+| `--tr-accent` | not set | flower and red paths of the launch. Not set means the poster's own reds |
 | `--tr-ink` | `#fff` | text and buttons |
 | `--tr-body` | Archivo | text typeface |
 | `--tr-head` | same as `--tr-body` | heading typeface |
@@ -38,9 +39,22 @@ The page loads the typefaces.
 
 ## Files read from `assets/`
 
-- `other/trinity-3d/`: `trinity-flower-flight.json`, `trinity-trajectory.json`, `trinity-rocket.bin`, `trinity-descents.json`, `launch-field.webp`
+- `other/trinity-3d/`: `trinity-flower-flight.json`, `trinity-trajectory.json`, `trinity-rocket-v2.bin`, `trinity-descents.json`, `launch-ground.webp`, `launch-ground-near.webp`, `launch-plants.bin`, `launch-pad.bin`
 - `video/`: `trinity-story.mp4`, `trinity-story-small.mp4`
 - `photos/`: the posters, their `-s` versions and the two patches
+
+## The 3D launch site
+
+- The launch opens on a 3D scene: ground, trees, hedges, corn and the pad, with the real direction of the sun.
+- It is filmed as if by a drone that circles the pad: slowly by itself, faster while scrolling. When the flower is complete it settles in front of it and only sways.
+- With `prefers-reduced-motion` the camera stays still.
+- Dragging sideways steers the drone, which goes on by itself four seconds later. With a mouse, dragging up and down tilts it. Vertical swipes still scroll the page.
+- It draws only while on screen, and lowers its resolution on slow devices.
+- No parent of the container may have `overflow: hidden`, or the scene stops staying in place. `overflow: clip` is fine.
+- `launch-pad.bin` uses the rocket's vertex format, in metres. The rocket starts on its holder; the lift is taken out again as it climbs.
+- `launch-plants.bin` holds 16 bytes per plant or tuft of leaves: position in cm (3 × int16), width and height (2 × uint8, / 20 = metres), normal (3 × int8), kind (0 leaves, 1 stalk, 2 post), colour (3 × uint8), seed.
+- What is real: the flight. The ground is a photo stitched from the onboard video. Plants stand where the photo shows them, but shapes and most heights are estimated. The rocket and its pad are drawn 23 times larger, its sway 28 times. Beyond 140 m from the pad the ground is a mirrored copy, not the real surroundings.
+- `launch-field.webp` and `trinity-rocket.bin` are no longer used by the module.
 
 ## Changes made by the site agent when importing the zip
 

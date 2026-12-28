@@ -8,7 +8,7 @@ launch:{html:()=>`<section class="tr tr-launch" id="launch" aria-label="Trinity 
   <canvas role="img" aria-label="The launch field seen from the sky. The rocket climbs, its trail draws a flower, then it lands under a parachute."></canvas>
   <div class="tag t-out"><b>Motors out</b>54 m</div><div class="tag t-top"><b>Highest point</b>81 m</div><div class="tag t-land"><b>Landing</b>37 s</div>
   <div class="say" data-from="0" data-to=".08"><h2>Trinity</h2><p>A 92 cm rocket that steers with three swinging motors. Scroll and it takes off.</p><div class="ctl"><button type="button" class="go-launch">Launch</button></div></div>
-  <div class="say" data-from=".1" data-to=".24"><h3>This is its real path</h3><p>Position and tilt come from the flight log. The rocket and its sway are drawn 28 times larger, so you can see them.</p></div>
+  <div class="say" data-from=".1" data-to=".24"><h3>This is its real path</h3><p>Position and tilt come from the flight log. The rocket is drawn 23 times larger and its sway 28 times, so you can see them.</p></div>
   <div class="say" data-from=".26" data-to=".4"><h3>Every correction leaves a mark</h3><p>Three rays fixed to the nozzles trace a ribbon as the rocket leans, rolls and comes back upright.</p></div>
   <div class="say" data-from=".42" data-to=".54"><h3>At 54 metres the motors stop</h3><p>Control stops with them. From here the rocket only coasts.</p></div>
   <div class="say" data-from=".56" data-to=".68"><h3>The tumble opens the petals</h3><p>It goes over the top at 81 metres, turning freely.</p></div>

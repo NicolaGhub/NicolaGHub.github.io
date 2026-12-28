@@ -18,16 +18,22 @@ Everything comes from Nicola's own project: CAD, flight data, posters and reel. 
 - `photos/trinity-poster-*-s.webp`: the same eight posters, 640 px wide, for thumbnails.
 - `photos/trinity-patch-red.webp`, `photos/trinity-patch-black.webp`: the mission patch with a red or a black ring.
 - `video/trinity-story.mp4` and `video/trinity-story-small.mp4`: the reel, 97 s, drawn animation without captions or sound. The small one is for phones.
-- `other/trinity-3d/trinity-rocket.bin`: light 3D model, 11,432 triangles. 16 bytes per vertex: position as int16 (value / 20000 = metres) plus 2 unused bytes, normal as int8 plus 1 unused byte, colour as 4 uint8.
+- `other/trinity-3d/trinity-rocket-v2.bin`: light 3D model, 23,150 triangles, with a clean nose cone, white checks and black door as in the launch-day photos, and three Klima D9 motors (18 x 70 mm) in their adapters, placed from the CAD. It replaces `trinity-rocket.bin`. 16 bytes per vertex: position as int16 (value / 20000 = metres) plus 2 unused bytes, normal as int8 plus 1 unused byte, colour as 4 uint8.
 - `other/trinity-3d/trinity-trajectory.json`: the flight with rotation. Each row: time, x, y, z, quaternion w x y z, km/h, tilt in degrees, motors on.
 - `other/trinity-3d/trinity-flower-flight.json`: the first 6.3 s in finer steps, with the drawing weights that shape the flower.
+- `other/trinity-3d/launch-pad.bin`: the launch pad (box, feet, printed holder, ignition electronics), 1,428 triangles, same vertex format as the rocket, metres, z = 0 on the ground. Modelled by eye from photos, so sizes are estimates.
+- `other/trinity-3d/launch-ground.webp`, `launch-ground-near.webp`, `launch-plants.bin`: ground and plants of the 3D launch site, for the scene described below.
 - `other/trinity-3d/launch-field.webp`: the same ground as a square, 280 m wide, launch point at the centre, as the scroll animation uses it.
 - `other/trinity-3d/trinity-descents.json`: paths of the control algorithm on the ground. First value 1 is red, 0 is grey; then points in metres.
 
 ## The idea
-The page opens on the launch site, seen by a fixed camera in the sky. Scrolling makes the rocket climb, and its trail draws the flower of the poster. The ground turns dark and the red paths run to the foot of the stem. The rocket comes down under its parachute. A Launch button plays the same thing.
+The page opens on the launch site, filmed by a drone that circles it. Scrolling makes the rocket climb, and its trail draws the flower of the poster. The ground turns dark and the red paths run to the foot of the stem. The rocket comes down under its parachute. A Launch button plays the same thing.
 
-A working version of this exists as code. It is not in this repository, because the guide has no place for code: Nicola has it as `trinity-codice.zip`. It is plain JavaScript modules and one stylesheet, scoped under `.tr`. It reads the `other/trinity-3d/` files from `assets/flight/`, and `launch-field.webp` from `assets/map/`. It also has a slider between real and rebuilt video, whose clips are not delivered: leave that section out.
+The launch site is a 3D scene, drawn by the module in `trinity/`. Its README has the details. To use the same data elsewhere:
+   - Units are metres, z is up, the launch point is the origin, x and y are the axes of the flight data.
+   - `launch-ground.webp` covers x and y from -140 to 140, top of the image at y = 140. `launch-ground-near.webp` covers x from -12 to 36 and y from -24 to 24, drawn over it with soft edges.
+   - `launch-plants.bin`, 16 bytes per item, little endian: centre position in cm (3 int16), width and height (2 uint8, divide by 20 for metres), normal (3 int8), kind (int8: 0 leaves, 1 corn stalk, 2 post or trunk), colour (3 uint8), seed (uint8). Draw each item as a flat card facing the camera; kinds 1 and 2 stay vertical.
+   - Direction to the sun: (-0.569, -0.478, 0.669). The big tree was removed from the photo, so it needs its 3D version and shadow.
 
 ## Inspiration
 Nicola's own Trinity poster and reel. No external references.
@@ -38,12 +44,15 @@ Nicola's own Trinity poster and reel. No external references.
 - The site will hold several things, not only the rocket.
 - The image of the launch site can be public. The real flight videos stay out of this repository.
 - Nothing private in this repository. The launch coordinates are not public.
+- "anzi fai tipo che è inquadrato da un drone che gira attorno al sito di lancio". This replaces the fixed camera.
+- "però è cmq avere in 3d la scena, non solo la immagine"
 
 ## My suggestions
 - Below the opening: the reel moved by scrolling, a row of posters that open full size, and the patch changing ring colour on click.
 - `launch.js` could read height and time from `flight/trinity-flight.csv`.
 
 ## Missing or uncertain
+- In the 3D scene, plant shapes and most heights are estimated.
 - **The map is not north-up**, and north is unknown.
 - The real flight videos are on YouTube. The links are still to come from Nicola.
 - **There are no coordinates to wait for.** All positions are metres from the launch point, along the rocket board's own axes `x` and `y`. They are not east and north, and north is unknown.
