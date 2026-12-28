@@ -26,7 +26,14 @@ function arrive(){
 }
 arrive();
 
-link.addEventListener('click',e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey)leave()});
+link.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();
+  if(link.classList.contains('slide'))return;
+  link.classList.add('slide');            // the knob slides across, then the other page opens
+  setTimeout(()=>{leave();location.href=link.href},matchMedia('(prefers-reduced-motion:reduce)').matches?0:220);
+});
+addEventListener('pageshow',()=>link.classList.remove('slide')); // when coming back with the browser's Back button
 addEventListener('keydown',e=>{
   if(e.key?.toLowerCase()!=='c'||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
   if(e.target.closest?.('input,textarea,select,[contenteditable]')||document.querySelector('dialog[open]'))return;
