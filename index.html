@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-look="black">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nicola Gaiani</title>
+<meta name="description" content="Nicola Gaiani, MSc Space Systems student at ETH Zürich. Guidance, navigation and control, flight software and electronics.">
+
+<meta property="og:title" content="Nicola Gaiani">
+<meta property="og:description" content="I build rockets that steer themselves. Try to balance one.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M16 4c5 5 5 11 5 17H11c0-6 0-12 5-17z' fill='%23fff'/%3E%3Cpath d='M13 22h6l-3 7z' fill='%23ffb35c'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:dark;--bg:#000;--deep:#000;--ink:#fff;--line:#333;--head:Archivo,"Helvetica Neue",Arial,sans-serif;--body:var(--head);--num:600 clamp(34px,5vw,64px) var(--head)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance;font-family:var(--head)}
+p{margin:0;max-width:60ch}a{color:inherit;text-underline-offset:.25em}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.band{position:relative;padding:clamp(64px,9vw,136px) max(5vw,18px)}
+.in{max-width:1180px;margin:auto}
+#top{position:relative;min-height:max(600px,88svh);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:72px max(4vw,16px) 56px;text-align:center;overflow:hidden}
+#top p{margin-top:18px;font-size:clamp(18px,1.7vw,22px);max-width:44ch}
+.fork{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,860px);margin-top:22px}
+.fork svg{grid-column:1/-1;width:100%;height:clamp(90px,17svh,170px);display:block}
+.fork path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.fork a{display:flex;align-items:center;justify-content:center;min-height:56px;text-decoration:none}
+#launch{position:relative;height:230vh;background:var(--deep)}
+#view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#map{position:absolute;max-width:none;aspect-ratio:4/3;will-change:transform}
+#sky,#fade{position:absolute;inset:0;width:100%;height:100%}
+#fade{background:var(--deep);opacity:0;pointer-events:none}
+#cap{position:absolute;z-index:2;left:max(5vw,18px);top:max(5vw,28px);max-width:440px}
+#cap p{margin:12px 0 18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.two p{margin-top:20px}
+#simbox{position:relative;touch-action:pan-y}
+#sim{display:block;width:100%;height:min(78svh,700px)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+button{min-height:48px;padding:0 20px;font:inherit;font-weight:600;line-height:1;cursor:pointer}
+#msg{min-height:3.1em;margin-top:14px;font-variant-numeric:tabular-nums}
+.go{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:16px}.go a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+.num{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:clamp(40px,6vw,72px) 0 0}
+.num div{display:flex;flex-direction:column-reverse}.num dd{margin:0;font:var(--num);line-height:1.1}
+ul{list-style:none;margin:0;padding:0}
+.rows{margin-top:clamp(28px,4vw,52px)}
+.rows li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px clamp(24px,6vw,88px);padding:26px 0;border-top:1px solid var(--line)}
+.rows span{display:block;opacity:.75;margin-top:6px}.rows .go{margin-top:4px}
+.sat{width:100%;max-width:420px;display:block;margin:auto}
+footer .go{font-size:20px}
+@keyframes draw{from{clip-path:inset(-4px -4px 100%)}to{clip-path:inset(-4px)}}
+.fork svg{overflow:visible;animation:draw 1s ease-out both}
+@media(max-width:760px){.two,.rows li{grid-template-columns:minmax(0,1fr)}.num{grid-template-columns:repeat(2,minmax(0,1fr))}#sim{height:480px}#cap{top:auto;bottom:22px}#cap p{margin:6px 0 12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fork svg{animation:none}}
+h1,h2,h3,.fork a,button{text-transform:uppercase;font-stretch:100%}
+h1{font-size:clamp(46px,10.6vw,168px);font-weight:650;letter-spacing:-.025em;line-height:.95}
+h2{font-size:clamp(32px,4.4vw,60px);font-weight:650;letter-spacing:-.01em}h3{font-size:20px;font-weight:650;line-height:1.2}
+.fork path{stroke:#fff;stroke-width:1.5}
+.fork a{margin:0 6px;border:1.5px solid #fff;font-weight:600}
+.fork a:hover,button:hover,button.main{background:#fff;color:#000}
+button{background:#000;color:#fff;border:1.5px solid #fff;border-radius:0}
+#map{-webkit-mask-image:radial-gradient(closest-side,#000 45%,transparent);mask-image:radial-gradient(closest-side,#000 45%,transparent)}
+#top{min-height:max(600px,100svh)}#trinity{overflow-x:clip}
+#simbox::before{content:"";position:absolute;inset:35% -15% -8%;background:radial-gradient(closest-side,rgba(255,120,50,.38),transparent)}
+#sim{position:relative}a:hover{opacity:.7}
+</style>
+</head>
+<body>
+<main>
+<section id="top">
+ <h1>Nicola Gaiani</h1>
+ <p>I build rockets that steer themselves, and study Space Systems at ETH Zürich.</p>
+ <nav class="fork" aria-label="Find me on"><svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M150 0V60"/><path d="M150 6C150 44 50 16 50 60"/><path d="M150 6C150 44 250 16 250 60"/></svg><a href="https://www.youtube.com/@nicola_gaiani">YouTube</a><a href="https://www.linkedin.com/in/nicola-gaiani/">LinkedIn</a><a href="https://github.com/NicolaGhub">GitHub</a></nav>
+ 
+</section>
+<section id="launch"><div id="view">
+ <img id="map" src="map-black.svg" alt="Placeholder terrain map">
+ <canvas id="sky" role="img" aria-label="A rocket lifts off from the map, reaches its highest point and comes down under a parachute"></canvas>
+ <div id="cap"><h2>Launch day</h2><p>Placeholder map and flight path. The real launch site is on its way.</p><button id="again">Launch again</button></div>
+ <div id="fade"></div>
+</div></section>
+<section class="band" id="trinity"><div class="in"><div class="two">
+ <div><h2>Trinity recovers when an engine fails</h2>
+ <p>I designed and built Trinity alone: airframe, gimbals, flight computer and flight software. Each of its three engines steers on its own two-axis gimbal.</p>
+ <p>I also derived the control algorithm myself. It detects an engine that didn’t light and hands its share of the work to the others. I demonstrated that recovery on the real rocket. This is a simplified 2D model of the same idea.</p>
+ <div class="ctl"><button class="main" id="fly">Fly it yourself</button><button id="cut">Cut a motor</button><button id="wind">Gust of wind</button></div>
+ <p id="msg" role="status">The autopilot is flying. Try to knock it over.</p>
+ <div class="go"><a href="https://youtu.be/A9ZqcneifH0">Watch the video</a><a href="https://github.com/NicolaGhub/TrinityCODE">Read the firmware</a></div></div>
+ <div id="simbox"><svg id="sim" viewBox="0 0 600 700" role="img" aria-label="A rocket balancing on three steerable motors">
+  <defs><linearGradient id="hull"><stop stop-color="#fff"/><stop offset=".5" stop-color="#dcdcde"/><stop offset="1" stop-color="#6e6e74"/></linearGradient><linearGradient id="lit" x2="0" y2="1"><stop stop-color="#ff7a33" stop-opacity="0"/><stop offset="1" stop-color="#ff7a33" stop-opacity=".75"/></linearGradient>
+  <linearGradient id="fire" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ff7a3c" stop-opacity="0"/></linearGradient></defs>
+  <g id="rocket"><g id="motors"></g>
+   <path d="M264 418l-46 74v34l50-26z" fill="#e9e9eb"/><path d="M336 418l46 74v34l-50-26z" fill="#55555a"/>
+   <path d="M300 60c30 38 40 84 40 130v320h-80V190c0-46 10-92 40-130z" fill="url(#hull)"/><path d="M260 330h80v180h-80z" fill="url(#lit)"/><path d="M264 418l-46 74v34l50-26zM336 418l46 74v34l-50-26z" fill="url(#lit)"/>
+   <path d="M300 60c22 28 33 60 37.500 94h-75C267 120 278 88 300 60z" fill="#e9e9eb"/><path d="M300 60c22 28 33 60 37.500 94H316c-1-34-6-66-16-94z" fill="#55555a"/>
+   <path d="M260 400h80v14h-80z" fill="#0a0a0a"/><text transform="translate(311 372) rotate(-90)" font-size="33" font-weight="800" fill="#0a0a0a" font-family="Archivo,Arial" style="font-stretch:120%">TRINITY</text></g>
+  <g id="gust" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity="0"><path d="M0 0h90M-30 26h100M10 52h70"/></g></svg></div></div>
+ <dl class="num"><div><dt>Engines</dt><dd>3</dd></div><div><dt>Gimbal angles to control</dt><dd>6</dd></div><div><dt>Mass</dt><dd>0.82 kg</dd></div><div><dt>Control loop</dt><dd>1.8 kHz</dd></div></dl>
+</div></section>
+<section class="band" id="redpill"><div class="in two">
+ <svg class="sat" viewBox="0 0 440 480" role="img" aria-label="RedPill, a box-shaped satellite 10 centimetres tall and 5 centimetres wide">
+  <path d="M130 116l92-40 92 40-92 42z" fill="#f2f2f3"/><path d="M130 116l92 42v252l-92-44z" fill="#8b8b91"/><path d="M314 116l-92 42v252l92-44z" fill="#3d3d42"/>
+  <g fill="#26262b"><path d="M140 136l34 15v92l-34-16zM180 154l34 15v92l-34-16zM140 240l34 16v92l-34-16zM180 259l34 16v92l-34-16z"/></g><g fill="#151518"><path d="M304 136l-34 15v92l34-16zM264 154l-34 15v92l34-16zM304 240l-34 16v92l34-16zM264 259l-34 16v92l34-16z"/></g>
+  <circle cx="222" cy="116" r="13" fill="#fff"/><path d="M160 106 92 40M284 106l68-66" stroke="#f2f2f3" stroke-width="5" stroke-linecap="round"/>
+  <g stroke="#fff" stroke-width="2" fill="none"><path d="M346 116v250M338 116h16M338 366h16"/><path d="M130 392l92 44M126 400l8-16M218 444l8-16"/></g><g fill="#fff" font-size="20" font-weight="650"><text x="358" y="248">10 cm</text><text x="118" y="440">5 cm</text></g></svg><div><h2>RedPill is a satellite that fits in your hand</h2>
+ <p>It’s the PocketQube built by J2050, the University of Padua team in ESA’s Fly Your Satellite! programme. It weighs 323 g and is set to be the university’s first satellite in orbit.</p>
+ <p>I led the electronics sub-team from March to September 2026. I designed five circuit boards, including the ones for attitude and orbit control, and helped develop the IMU calibration.</p>
+ <div class="go"><a href="https://education.esa.int/meet_the_team_j2050/">Meet the team on ESA’s site</a></div></div>
+</div></section>
+<section class="band" id="work"><div class="in"><h2>More projects</h2><ul class="rows">
+<li><div><h3>Lunar delivery hopper</h3><span>ETH Zürich with Interlune, Sep to Dec 2026</span></div><div><p>A concept study for a modular hopper that carries prospecting payloads the last stretch across the Moon. I own GNC and avionics, and co-lead mission analysis.</p></div></li>
+<li><div><h3>VERA lunar rover</h3><span>CRATER student team, since Nov 2026</span></div><div><p>I lead the autonomous navigation team.</p></div></li>
+<li><div><h3>Visual SLAM</h3><span>ETH Zürich course project, since Nov 2026</span></div><div><p>Matching appearance and local geometry, guided by a foundation model.</p></div></li>
+<li><div><h3>Single-engine TVC rocket</h3><span>May to Sep 2024</span></div><div><p>The rocket before Trinity: CAD, 3D printing, simulations and an Arduino flight computer. Built and launched.</p><div class="go"><a href="https://youtu.be/Ppn7o03hlPE">Watch the video</a></div></div></li>
+<li><div><h3>Neural networks from scratch</h3><span>Jan to Apr 2024</span></div><div><p>A small GPT trained on books, another that learns arithmetic, and a digit classifier.</p></div></li>
+</ul></div></section>
+<section class="band" id="papers"><div class="in"><h2>Papers</h2><ul class="rows">
+<li><div><h3>Adaptive Control Algorithm for Real-Time Thrust-Controlled Vehicles</h3><span>CEAS-AIDAA, Turin, Dec 2025. First author</span></div><div><p>The control algorithm I designed and then flew on Trinity. I wrote and presented the paper.</p><div class="go"><a href="https://www.aidaa.it/wp-content/uploads/2025/11/Scientific_Porgramme_CEAS-AIDAA-2025.pdf">Conference program</a></div></div></li>
+<li><div><h3>RedPill: Architecture and Engineering of a Miniaturized PocketQube Platform for LEO Missions</h3><span>CEAS-AIDAA, Turin, Dec 2025. Co-author</span></div><div><p>I contributed the attitude and orbit control boards, a payload test board and an IMU calibration routine.</p><div class="go"><a href="https://www.aidaa.it/wp-content/uploads/2025/11/Scientific_Porgramme_CEAS-AIDAA-2025.pdf">Conference program</a></div></div></li>
+<li><div><h3>Vertical landing simulation of a legged drone system for lava tube exploration</h3><span>IAC, Sydney, Sep 2025. Co-author</span></div><div><p>I contributed to the drone’s control algorithm.</p><div class="go"><a href="https://iafastro.directory/iac/paper/id/94802/summary/">Paper page</a></div></div></li>
+</ul></div></section>
+<section class="band" id="about"><div class="in"><h2>Background</h2><ul class="rows">
+<li><div><h3>MSc Space Systems, Robotics track</h3><span>ETH Zürich, since Sep 2026</span></div><div><p>Model predictive control, space systems engineering and vision algorithms for mobile robotics.</p></div></li>
+<li><div><h3>BSc Aerospace Engineering</h3><span>University of Padua, 2023 to 2026</span></div><div><p>Graduated 110/110 cum laude, the highest grade.</p></div></li>
+<li><div><h3>Space-grade soldering</h3><span>ESA ESTEC, May 2025</span></div><div><p>Selected through J2050 for ESA’s two-day course.</p></div></li>
+<li><div><h3>YouTube</h3><span>Since Aug 2024</span></div><div><p>I film the rockets as I build them. About 6,000 subscribers and 300,000 views.</p><div class="go"><a href="https://www.youtube.com/@nicola_gaiani">Visit the channel</a></div></div></li>
+<li><div><h3>Games</h3><span>For fun</span></div><div><p>Deltalambda and Oltrecielo.</p></div></li>
+</ul></div></section>
+</main>
+<footer class="band"><div class="in"><h2>Let’s talk</h2><div class="go"><a href="https://www.linkedin.com/in/nicola-gaiani/">LinkedIn</a><a href="https://www.youtube.com/@nicola_gaiani">YouTube</a><a href="https://github.com/NicolaGhub">GitHub</a></div></div></footer>
+<script src="launch.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),rad=Math.PI/180,LIM=16*rad;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const X=[-25,25,0];               // motor offsets; the last is drawn in front
+$('motors').innerHTML=X.map(x=>`<g transform="translate(${300+x} 508)"><g class="noz"><path class="fl" d="M-11 18C-20 60-10 120 0 170 10 120 20 60 11 18z" fill="url(#fire)"/><path d="M-8 0H8l7 26H-15z" fill="#3a3a3d"/><path d="M2 0h6l7 26H4z" fill="#77777c"/></g></g>`).join('');
+const noz=[...document.querySelectorAll('.noz')],fl=[...document.querySelectorAll('.fl')];
+const on=[true,true,true];
+let th=0,w=0,I=0,d=0,manual=false,cmd=0,t0=0,best=0,gust=0,gdir=1,fallen=false,key=0,last=0,raf=0,seen=true,said=0;
+const say=s=>{$('msg').textContent=s};
+// th: lean to the right. Exhaust swung right (d>0) pushes the nose right.
+function step(h,t){
+  const n=on.filter(Boolean).length,off=X.reduce((s,x,i)=>s+(on[i]?x:0),0);
+  let want;
+  if(manual){if(key)cmd=Math.max(-1,Math.min(1,cmd+key*3*h));want=cmd*LIM}
+  else{
+    I=Math.max(-.6,Math.min(.6,I+th*h));
+    const torque=-(26*th+9*w+8*I);          // PID on the lean angle
+    want=(torque+off*.2)/(17*n);           // share it among the burning motors
+  }
+  want=Math.max(-LIM,Math.min(LIM,want));
+  d+=(want-d)*Math.min(1,h*(manual?14:22));  // servo lag
+  gust*=Math.exp(-3*h);
+  const a=17*n*Math.sin(d)-off*.2+(manual?1.1:3)*Math.sin(th)+gust*gdir-(manual?.5:.2)*w;
+  w+=a*h;th+=w*h;
+  if(manual&&Math.abs(th)>75*rad){
+    const s=(t-t0)/1000;best=Math.max(best,s);manual=false;fallen=true;
+    say(`You held it for ${s.toFixed(1)} s. Your best is ${best.toFixed(1)} s.`);
+    $('fly').textContent='Try again';
+    on.fill(true);$('cut').textContent='Cut a motor';I=0;gust=0;
+  }
+  if(fallen){w*=.9;th*=Math.exp(-2.5*h);if(Math.abs(th)<.05)fallen=false}
+}
+function draw(t){
+  $('rocket').setAttribute('transform',`translate(${(Math.sin(th)*70).toFixed(1)} ${(Math.sin(t/900)*5).toFixed(1)}) rotate(${(th/rad).toFixed(2)} 300 330)`);
+  noz.forEach((e,i)=>{e.setAttribute('transform',`rotate(${on[i]?(-d/rad).toFixed(2):0})`);
+    fl[i].style.display=on[i]?'':'none';fl[i].setAttribute('transform',`scale(1 ${(1+.09*Math.sin(t/37+i*2)+.05*Math.sin(t/13+i)).toFixed(3)})`)});
+  const g=$('gust');g.setAttribute('opacity',Math.min(.9,gust/6).toFixed(2));
+  g.setAttribute('transform',gdir>0?`translate(${150-gust*8} 170)`:`translate(${450+gust*8} 170) scale(-1 1)`);
+}
+function tick(t){
+  raf=0;const dt=Math.min(.05,(t-last)/1000||0);last=t;
+  for(let i=0;i<4;i++)step(dt/4,t);
+  draw(t);
+  if(manual&&t-said>200){said=t;$('msg').firstChild.nodeValue=`Move left and right to steer the exhaust. ${((t-t0)/1000).toFixed(0)} s`}
+  run();
+}
+const idle=()=>still&&!manual&&!fallen&&gust<.02&&Math.abs(w)<.002&&Math.abs(th)<.01;
+function run(){if(!raf&&seen&&!idle())raf=requestAnimationFrame(tick)}
+function wake(){if(!raf)last=performance.now();run()}
+$('fly').onclick=()=>{
+  manual=!manual;fallen=false;cmd=0;I=0;
+  if(manual){th=.05;w=0;t0=performance.now();on.fill(true);$('cut').textContent='Cut a motor';$('fly').textContent='Back to autopilot';say('Move left and right to steer the exhaust.')}
+  else{$('fly').textContent='Fly it yourself';say('The autopilot has it again.')}
+  wake();
+};
+$('cut').onclick=()=>{
+  const out=on.indexOf(false);
+  if(out<0){on[Math.random()<.5?0:1]=false;$('cut').textContent='Relight it';if(!manual)say('One motor out. The other two tilt to make up for it.')}
+  else{on.fill(true);$('cut').textContent='Cut a motor';if(!manual)say('All three motors burning.')}
+  if(still)w+=.01;wake();
+};
+$('wind').onclick=()=>{gdir=Math.random()<.5?-1:1;gust=manual?4:11;if(!manual)say('Gust! Watch the nozzles swing to catch it.');wake()};
+const hero=$('simbox');
+const aim=e=>{if(manual&&!e.target.closest('button,a')){const r=$('sim').getBoundingClientRect();cmd=Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/(r.width*.3)))}};
+hero.addEventListener('pointermove',aim);hero.addEventListener('pointerdown',aim);
+addEventListener('keydown',e=>{if(manual&&/^Arrow(Left|Right)$/.test(e.key)){key=e.key==='ArrowLeft'?-1:1;e.preventDefault()}});
+addEventListener('keyup',e=>{if(/^Arrow/.test(e.key)){key=0;cmd=0}});
+const io=new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen)wake()});io.observe(hero);
+draw(0);wake();
+}
+</script>
+</body>
+</html>
