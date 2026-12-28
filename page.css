@@ -45,3 +45,6 @@
 @media(max-width:560px){.card,.card.big{grid-column:1/-1}.card .art,.card.big .art{height:200px}}
 @media(max-height:500px){#top{min-height:300px}#top .intro{top:88px}#top h1{font-size:40px}#fly-in dl,#fly-in .tag{display:none}}
 @media(prefers-reduced-motion:reduce){.hint,#again,.card .cap::after{transition:none}.hint svg{animation:none}}
+/* Logos in their own colours. The white square shows through the cut-out play sign and "in". */
+.bar a[href*="youtube"] svg{fill:#f03;background:linear-gradient(#fff,#fff) center/50% 50% no-repeat}
+.bar a[href*="linkedin"] svg{fill:#0a66c2;background:linear-gradient(#fff,#fff) center/80% 80% no-repeat}

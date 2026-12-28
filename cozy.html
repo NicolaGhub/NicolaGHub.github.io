@@ -54,6 +54,7 @@ body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;opac
 .bar a::after{content:"";position:absolute;left:calc(50% - 1.5px);bottom:calc(100% - 13px);width:3px;height:calc(var(--s) + 30px);background:#c98a5e}
 .bar a:nth-child(1){transform:rotate(-1.5deg)}.bar a:nth-child(2){--c:#666c3f;--s:74px;transform:rotate(1deg)}.bar a:nth-child(3){--c:#4d6a72;--s:40px;transform:rotate(-1deg)}.bar .look{--c:#e2a03f;color:#2b1e17;--s:58px;transform:rotate(1.5deg)}
 .bar a:hover{transform:rotate(3deg)}
+.bar a:not(.look){--c:#fbf3e3;color:#2b1e17}
 .bar a:focus-visible{outline-color:#fff}
 @media(max-width:760px){.bar{padding:0 14px}.bar a{flex:1 1 0;flex-direction:column;gap:6px;min-width:0;--s:28px;min-height:84px;padding:18px 2px 0;font-size:15px}.bar a:nth-child(2){--s:42px}.bar a:nth-child(3){--s:22px}.bar .look{--s:34px}.bar .look i,.bar kbd{display:none}}
 @media(max-width:350px){.bar{gap:6px}.bar a{font-size:13px}}
