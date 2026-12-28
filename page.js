@@ -59,4 +59,14 @@ for(const link of document.querySelectorAll('.play'))link.addEventListener('clic
   link.replaceWith(f);f.focus();
 });
 
-for(const v of document.querySelectorAll('.clip video'))v.addEventListener('ended',()=>{if(!document.fullscreenElement)v.load()}); // back to the picture
+// ---- The landing plays silently in the background while it is on screen. With reduced motion it stays a picture until asked.
+for(const box of document.querySelectorAll('.landing')){
+  const v=box.querySelector('video'),b=box.querySelector('button');let wanted=!calm,seen=false;
+  const go=()=>{
+    if(wanted&&seen)v.play().catch(()=>{if(v.paused&&seen){wanted=false;go()}});else v.pause(); // refused, for example in battery saver
+    box.classList.toggle('still',!wanted);b.setAttribute('aria-label',wanted?'Pause the video':'Play the video');
+  };
+  b.onclick=()=>{wanted=!wanted;go()};
+  new IntersectionObserver(([e])=>{seen=e.isIntersecting;go()},{threshold:.15}).observe(box);
+  go();
+}
