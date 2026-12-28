@@ -2,19 +2,20 @@
 // Loaded after the Trinity module, so every section is already in the page.
 const KEY='look-place';
 const link=document.querySelector('.look');
-const sections=()=>[...document.querySelectorAll('main section[id],footer')];
+const sections=()=>[...document.querySelectorAll('main section[id],.card[open],footer')];
 
 // Remember the section and how far into it the visitor is: the two looks have different heights.
 function leave(){
   const s=sections().filter(e=>e.getBoundingClientRect().top<=1).pop();
   if(!s)return;
   const r=s.getBoundingClientRect();
-  try{sessionStorage.setItem(KEY,JSON.stringify([s.id,-r.top/r.height]))}catch{}
+  try{sessionStorage.setItem(KEY,JSON.stringify([s.id,-r.top/r.height,[...document.querySelectorAll('.card[open]')].map(c=>c.id)]))}catch{}
 }
 function arrive(){
   let place;
   try{place=JSON.parse(sessionStorage.getItem(KEY));sessionStorage.removeItem(KEY)}catch{}
   if(!place)return;
+  for(const id of place[2]||[]){const c=document.getElementById(id);if(c){c.open=true;c.dispatchEvent(new Event('toggle'))}} // fills the card now
   const s=place[0]?document.getElementById(place[0]):document.querySelector('footer');
   if(!s)return;
   const go=()=>{const r=s.getBoundingClientRect();scrollTo({top:scrollY+r.top+place[1]*r.height,behavior:'instant'})};

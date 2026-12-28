@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M16 4c5 5 5 11 5 17H11c0-6 0-12 5-17z' fill='%23fff'/%3E%3Cpath d='M13 22h6l-3 7z' fill='%23ffb35c'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="trinity/trinity.css">
+<link rel="stylesheet" href="page.css">
 <style>
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{color-scheme:dark;--bg:#000;--deep:#000;--ink:#fff;--line:#333;--head:Archivo,"Helvetica Neue",Arial,sans-serif;--body:var(--head);--num:600 clamp(34px,5vw,64px) var(--head)}
@@ -22,10 +23,6 @@ p{margin:0;max-width:60ch}a{color:inherit;text-underline-offset:.25em}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .band{position:relative;padding:clamp(64px,9vw,136px) max(5vw,18px)}
 .in{max-width:1180px;margin:auto}
-#top{position:relative;min-height:max(600px,88svh);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:72px max(4vw,16px) 56px;text-align:center;overflow:hidden}
-#top p{margin-top:18px;font-size:clamp(18px,1.7vw,22px);max-width:44ch}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
-.two p{margin-top:20px}
 .go{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:16px}.go a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
 .num{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:clamp(40px,6vw,72px) 0 0}
 .num div{display:flex;flex-direction:column-reverse}.num dd{margin:0;font:var(--num);line-height:1.1}
@@ -35,12 +32,11 @@ ul{list-style:none;margin:0;padding:0}
 .rows span{display:block;opacity:.75;margin-top:6px}.rows .go{margin-top:4px}
 .sat{width:100%;max-width:420px;display:block;margin:auto}
 footer .go{font-size:20px}
-@media(max-width:760px){.two,.rows li{grid-template-columns:minmax(0,1fr)}.num{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.rows li{grid-template-columns:minmax(0,1fr)}.num{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 h1,h2,h3{text-transform:uppercase;font-stretch:100%}
-h1{font-size:clamp(46px,10.6vw,168px);font-weight:650;letter-spacing:-.025em;line-height:.95}
+h1{font-weight:650;letter-spacing:-.025em;line-height:.95}
 h2{font-size:clamp(32px,4.4vw,60px);font-weight:650;letter-spacing:-.01em}h3{font-size:20px;font-weight:650;line-height:1.2}
-#top{min-height:max(480px,100svh);padding:120px max(4vw,16px)}#trinity{overflow-x:clip}
 a:hover{opacity:.7}
 .bar{position:absolute;z-index:3;top:0;left:0;right:0;display:flex}
 .bar a{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;white-space:nowrap}.bar svg{flex:none;width:22px;height:22px;fill:currentColor}
@@ -49,52 +45,46 @@ a:hover{opacity:.7}
 .bar{padding:20px max(4vw,16px)}
 .bar a{min-height:52px;padding:0 20px;border:1.5px solid #fff;font-weight:600;text-transform:uppercase}.bar a+a:not(.look){margin-left:-1.5px}
 .bar a:hover{background:#fff;color:#000;opacity:1}
-.hint{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 24px 0;font-weight:600;text-decoration:none;white-space:nowrap;transition:opacity .4s,visibility .4s}
-.hint i{position:relative;width:1.5px;height:clamp(40px,9svh,84px);background:#555;overflow:hidden}
-.hint i::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,#fff);animation:fall 2.4s ease-in-out infinite}
-.hint svg{width:22px;height:12px;margin:-14px 0 14px;fill:none;stroke:#fff;stroke-width:1.5}
-.scrolled .hint{opacity:0;visibility:hidden}
-@keyframes fall{from{transform:translateY(-100%)}70%,to{transform:translateY(100%)}}
 @media(max-width:760px){.bar{padding:16px}.bar a{flex:1 1 0;flex-direction:column;gap:6px;min-height:66px;padding:0 2px;font-size:13px;line-height:1}.bar .look{margin-left:clamp(6px,2.5vw,10px)}.bar .look i,.bar kbd{display:none}}
 @media(max-width:350px){.bar a{font-size:12px}}
-@media(max-height:500px){#top{min-height:max(300px,100svh);padding:84px max(4vw,16px) 92px}#top p{margin-top:10px}h1{font-size:clamp(40px,8vw,72px)}.bar{padding-top:12px;padding-bottom:12px}.hint{gap:6px;padding-top:0}.hint i{height:28px}}
-@media(prefers-reduced-motion:reduce){.hint{transition:none}.hint i::after{animation:none}}
+:root{--hero-ink:#fff;--hot:#ff7a33}
+.card{border:1.5px solid var(--line);background:#000;transition:border-color .25s}.card:not([open]):hover,.card:focus-within{border-color:#fff}
+.card .art{background:#0d0d0e}.card:first-child .art{background:#000}
+#again,.hint,.shut-card{text-transform:uppercase}#again:hover,.shut-card:hover{background:#fff;color:#000}
 </style>
 </head>
 <body>
 <main>
 <section id="top">
+ <div id="fly-in"></div>
  <nav class="bar" aria-label="Find me on"><a href="https://www.youtube.com/@nicola_gaiani"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span>YouTube</span></a><a href="https://github.com/NicolaGhub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a><a href="https://www.linkedin.com/in/nicola-gaiani/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn</span></a><a class="look" href="cozy.html" aria-label="Switch to the cozy look" aria-keyshortcuts="C" title="Press C to switch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h14v1.500h1.500a4 4 0 0 1 0 8h-2.200A5 5 0 0 1 12 21H8a5 5 0 0 1-5-5zm14 3.500v3.500l-.050.500h1.550a2 2 0 0 0 0-4zM6.200 2h1.600v5H6.200zm3 0h1.600v5H9.200zm3 0h1.600v5h-1.600z"/></svg><span>Cozy<i> look</i></span><kbd aria-hidden="true">C</kbd></a></nav>
- <h1>Nicola Gaiani</h1>
- <p>I build rockets that steer themselves, and study Space Systems at ETH Zürich.</p>
- <a class="hint" href="#launch">Scroll to launch<i aria-hidden="true"></i><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 1l10 10L21 1"/></svg></a>
+ <div class="intro"><h1>Nicola Gaiani</h1>
+ <p>I build rockets that steer themselves, and study Space Systems at ETH Zürich.</p></div>
+ <a class="hint" href="#work">See the projects<svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 1l10 10L21 1"/></svg></a>
+ <button type="button" id="again" hidden>Launch again</button>
 </section>
-<div id="fly-in"></div>
-<section class="band" id="trinity"><div class="in"><div class="two">
- <div><h2>Trinity recovers when an engine fails</h2>
- <div class="go"><a href="https://youtu.be/A9ZqcneifH0">Watch the video</a><a href="https://github.com/NicolaGhub/TrinityCODE">Read the firmware</a></div></div>
- <div><p>I designed and built Trinity alone: airframe, gimbals, flight computer and flight software. Each of its three engines steers on its own two-axis gimbal.</p>
- <p>I also derived the control algorithm myself. It detects an engine that didn’t light and hands its share of the work to the others. I demonstrated that recovery on the real rocket.</p></div></div>
- <dl class="num"><div><dt>Engines</dt><dd>3</dd></div><div><dt>Gimbal angles to control</dt><dd>6</dd></div><div><dt>Mass</dt><dd>0.82 kg</dd></div><div><dt>Control loop</dt><dd>1.8 kHz</dd></div></dl>
-</div></section>
-<div id="gallery"></div>
-<section class="band" id="redpill"><div class="in two">
- <svg class="sat" viewBox="0 0 440 480" role="img" aria-label="RedPill, a box-shaped satellite 10 centimetres tall and 5 centimetres wide">
+<section class="band" id="work"><div class="in"><h2>Projects</h2><div class="cards">
+<details class="card big" id="trinity"><summary><div class="art"><img src="assets/photos/trinity-poster-exploded.webp" alt="" loading="lazy"></div><div class="cap"><h3>Trinity</h3><p>A rocket with three steering engines that recovers when one fails. I built all of it, alone.</p><span>Oct 2024 to Dec 2025</span></div></summary>
+<div class="more"><p>I designed and built Trinity alone: airframe, gimbals, flight computer and flight software. Each of its three engines steers on its own two-axis gimbal.</p><p>I also derived the control algorithm myself. It detects an engine that didn’t light and hands its share of the work to the others. I demonstrated that recovery on the real rocket.</p><div class="go"><a href="https://youtu.be/A9ZqcneifH0">Watch the video</a><a href="https://github.com/NicolaGhub/TrinityCODE">Read the firmware</a></div><dl class="num"><div><dt>Engines</dt><dd>3</dd></div><div><dt>Gimbal angles to control</dt><dd>6</dd></div><div><dt>Mass</dt><dd>0.82 kg</dd></div><div><dt>Control loop</dt><dd>1.8 kHz</dd></div></dl><div class="wide" id="story"></div><div class="wide" id="gallery"></div><button type="button" class="shut-card">Close Trinity</button></div></details>
+<details class="card big" id="redpill"><summary><div class="art"><svg class="sat" viewBox="0 0 440 480" role="img" aria-label="RedPill, a box-shaped satellite 10 centimetres tall and 5 centimetres wide">
   <path d="M130 116l92-40 92 40-92 42z" fill="#f2f2f3"/><path d="M130 116l92 42v252l-92-44z" fill="#8b8b91"/><path d="M314 116l-92 42v252l92-44z" fill="#3d3d42"/>
   <g fill="#26262b"><path d="M140 136l34 15v92l-34-16zM180 154l34 15v92l-34-16zM140 240l34 16v92l-34-16zM180 259l34 16v92l-34-16z"/></g><g fill="#151518"><path d="M304 136l-34 15v92l34-16zM264 154l-34 15v92l34-16zM304 240l-34 16v92l34-16zM264 259l-34 16v92l34-16z"/></g>
   <circle cx="222" cy="116" r="13" fill="#fff"/><path d="M160 106 92 40M284 106l68-66" stroke="#f2f2f3" stroke-width="5" stroke-linecap="round"/>
-  <g stroke="#fff" stroke-width="2" fill="none"><path d="M346 116v250M338 116h16M338 366h16"/><path d="M130 392l92 44M126 400l8-16M218 444l8-16"/></g><g fill="#fff" font-size="20" font-weight="650"><text x="358" y="248">10 cm</text><text x="118" y="440">5 cm</text></g></svg><div><h2>RedPill is a satellite that fits in your hand</h2>
- <p>It’s the PocketQube built by J2050, the University of Padua team in ESA’s Fly Your Satellite! programme. It weighs 323 g and is set to be the university’s first satellite in orbit.</p>
- <p>I led the electronics sub-team from March to September 2026. I designed five circuit boards, including the ones for attitude and orbit control, and helped develop the IMU calibration.</p>
- <div class="go"><a href="https://education.esa.int/meet_the_team_j2050/">Meet the team on ESA’s site</a></div></div>
-</div></section>
-<section class="band" id="work"><div class="in"><h2>More projects</h2><ul class="rows">
-<li><div><h3>Lunar delivery hopper</h3><span>ETH Zürich with Interlune, Sep to Dec 2026</span></div><div><p>A concept study for a modular hopper that carries prospecting payloads the last stretch across the Moon. I own GNC and avionics, and co-lead mission analysis.</p></div></li>
-<li><div><h3>VERA lunar rover</h3><span>CRATER student team, since Nov 2026</span></div><div><p>I lead the autonomous navigation team.</p></div></li>
-<li><div><h3>Visual SLAM</h3><span>ETH Zürich course project, since Nov 2026</span></div><div><p>Matching appearance and local geometry, guided by a foundation model.</p></div></li>
-<li><div><h3>Single-engine TVC rocket</h3><span>May to Sep 2024</span></div><div><p>The rocket before Trinity: CAD, 3D printing, simulations and an Arduino flight computer. Built and launched.</p><div class="go"><a href="https://youtu.be/Ppn7o03hlPE">Watch the video</a></div></div></li>
-<li><div><h3>Neural networks from scratch</h3><span>Jan to Apr 2024</span></div><div><p>A small GPT trained on books, another that learns arithmetic, and a digit classifier.</p></div></li>
-</ul></div></section>
+  <g stroke="#fff" stroke-width="2" fill="none"><path d="M346 116v250M338 116h16M338 366h16"/><path d="M130 392l92 44M126 400l8-16M218 444l8-16"/></g><g fill="#fff" font-size="20" font-weight="650"><text x="358" y="248">10 cm</text><text x="118" y="440">5 cm</text></g></svg></div><div class="cap"><h3>RedPill</h3><p>A satellite that fits in your hand, set to be the University of Padua’s first in orbit.</p><span>J2050 student team, Nov 2024 to Sep 2026</span></div></summary>
+<div class="more"><p>It’s the PocketQube built by J2050, the University of Padua team in ESA’s Fly Your Satellite! programme. It weighs 323 g and is set to be the university’s first satellite in orbit.</p><p>I led the electronics sub-team from March to September 2026. I designed five circuit boards, including the ones for attitude and orbit control, and helped develop the IMU calibration.</p><div class="go"><a href="https://education.esa.int/meet_the_team_j2050/">Meet the team on ESA’s site</a></div></div></details>
+<details class="card" id="hopper"><summary><div class="art"><svg class="line" viewBox="0 0 320 200" aria-hidden="true"><path d="M-10 172Q160 148 330 172"/><path class="hot" d="M40 158C70 30 150 26 196 74" stroke-dasharray="2 9"/><path d="M40 164l-8 0M40 164l8 0"/><g transform="translate(222 104)"><path d="M-26-22h52l8 24h-68zM-16-22v-14h32v14M-28 2l-18 44M28 2l18 44M-54 46h16M38 46h16M-10 2l-4 12h28l-4-12"/><path class="hot" d="M-8 20v14M0 20v22M8 20v14"/></g><circle cx="86" cy="178" r="0"/><path d="M96 170q12 8 26 0M262 176q8 5 18 0"/></svg></div><div class="cap"><h3>Lunar delivery hopper</h3><p>A vehicle that hops payloads across the Moon.</p><span>ETH Zürich with Interlune, Sep to Dec 2026</span></div></summary>
+<div class="more"><p>A concept study for a modular hopper that carries prospecting payloads the last stretch across the Moon.</p><ul><li>I own GNC and avionics: navigation sensors, landing navigation, optimal-trajectory guidance, on-board computer and autonomy.</li><li>I co-lead mission analysis: ΔV budget, hop trajectory optimization, payload against range, site environment and operations.</li></ul></div></details>
+<details class="card" id="rover"><summary><div class="art"><svg class="line" viewBox="0 0 320 200" aria-hidden="true"><path d="M-10 170H330"/><circle cx="112" cy="150" r="20"/><circle cx="162" cy="150" r="20"/><circle cx="212" cy="150" r="20"/><circle class="f" cx="112" cy="150" r="4"/><circle class="f" cx="162" cy="150" r="4"/><circle class="f" cx="212" cy="150" r="4"/><path d="M96 98h130l-8 28H106zM112 150l24-24M162 150l-26-24M212 150l-10-24M200 98V58M188 44h26v14h-26z"/><path class="hot" d="M214 48L300 20M214 51L304 66M214 54L292 112" stroke-dasharray="2 9"/></svg></div><div class="cap"><h3>VERA lunar rover</h3><p>Teaching a rover to find its own way.</p><span>CRATER student team, since Nov 2026</span></div></summary>
+<div class="more"><p>VERA is the lunar rover of the CRATER student team. I lead the autonomous navigation team.</p></div></details>
+<details class="card" id="slam"><summary><div class="art"><svg class="line" viewBox="0 0 320 200" aria-hidden="true"><path d="M20 28l122 12v118L20 170zM300 28l-122 12v118l122 12z"/><path class="hot" stroke-width="1.5" d="M52 64L209 72"/><circle class="f" cx="52" cy="64" r="4.5"/><circle class="f" cx="209" cy="72" r="4.5"/><path class="hot" stroke-width="1.5" d="M94 86L251 92"/><circle class="f" cx="94" cy="86" r="4.5"/><circle class="f" cx="251" cy="92" r="4.5"/><path class="hot" stroke-width="1.5" d="M68 118L225 121"/><circle class="f" cx="68" cy="118" r="4.5"/><circle class="f" cx="225" cy="121" r="4.5"/><path class="hot" stroke-width="1.5" d="M116 132L272 134"/><circle class="f" cx="116" cy="132" r="4.5"/><circle class="f" cx="272" cy="134" r="4.5"/><path class="hot" stroke-width="1.5" d="M90 60L247 68"/><circle class="f" cx="90" cy="60" r="4.5"/><circle class="f" cx="247" cy="68" r="4.5"/><path class="hot" stroke-width="1.5" d="M128 74L284 81"/><circle class="f" cx="128" cy="74" r="4.5"/><circle class="f" cx="284" cy="81" r="4.5"/></svg></div><div class="cap"><h3>Visual SLAM</h3><p>Mapping a place from camera images alone.</p><span>ETH Zürich course project, since Nov 2026</span></div></summary>
+<div class="more"><p>A mini-project for Vision Algorithms for Mobile Robotics, still in progress. It matches appearance and local geometry, guided by a foundation model.</p></div></details>
+<details class="card" id="single-engine"><summary><div class="art"><svg class="line" viewBox="0 0 320 200" aria-hidden="true"><g transform="rotate(9 160 100)"><path d="M160 14c13 16 16 32 16 50v66h-32V64c0-18 3-34 16-50zM144 104l-18 26v12l18-8M176 104l18 26v12l-18-8M144 62h32"/><g transform="rotate(-20 160 134)"><path d="M154 134h12l4 14h-20z"/><path class="hotf" d="M152 151c-6 18 2 32 8 42 6-10 14-24 8-42z"/></g></g></svg></div><div class="cap"><h3>Single-engine TVC rocket</h3><p>The rocket before Trinity.</p><span>May to Sep 2024</span></div></summary>
+<div class="more"><p>Built and launched. I did the CAD, 3D printing and simulations, and wrote the code for its Arduino flight computer.</p><div class="go"><a href="https://youtu.be/Ppn7o03hlPE">Watch the video</a></div></div></details>
+<details class="card" id="neural-networks"><summary><div class="art"><svg class="line" viewBox="0 0 320 200" aria-hidden="true"><path stroke-width="1" opacity=".5" d="M60 66L126 32"/><path stroke-width="1" opacity=".5" d="M60 66L126 66"/><path stroke-width="1" opacity=".5" d="M60 66L126 100"/><path stroke-width="1" opacity=".5" d="M60 66L126 134"/><path stroke-width="1" opacity=".5" d="M60 66L126 168"/><path stroke-width="1" opacity=".5" d="M60 100L126 32"/><path stroke-width="1" opacity=".5" d="M60 100L126 66"/><path stroke-width="1" opacity=".5" d="M60 100L126 100"/><path stroke-width="1" opacity=".5" d="M60 100L126 134"/><path stroke-width="1" opacity=".5" d="M60 100L126 168"/><path stroke-width="1" opacity=".5" d="M60 134L126 32"/><path stroke-width="1" opacity=".5" d="M60 134L126 66"/><path stroke-width="1" opacity=".5" d="M60 134L126 100"/><path stroke-width="1" opacity=".5" d="M60 134L126 134"/><path stroke-width="1" opacity=".5" d="M60 134L126 168"/><path stroke-width="1" opacity=".5" d="M126 32L194 32"/><path stroke-width="1" opacity=".5" d="M126 32L194 66"/><path stroke-width="1" opacity=".5" d="M126 32L194 100"/><path stroke-width="1" opacity=".5" d="M126 32L194 134"/><path stroke-width="1" opacity=".5" d="M126 32L194 168"/><path stroke-width="1" opacity=".5" d="M126 66L194 32"/><path stroke-width="1" opacity=".5" d="M126 66L194 66"/><path stroke-width="1" opacity=".5" d="M126 66L194 100"/><path stroke-width="1" opacity=".5" d="M126 66L194 134"/><path stroke-width="1" opacity=".5" d="M126 66L194 168"/><path stroke-width="1" opacity=".5" d="M126 100L194 32"/><path stroke-width="1" opacity=".5" d="M126 100L194 66"/><path stroke-width="1" opacity=".5" d="M126 100L194 100"/><path stroke-width="1" opacity=".5" d="M126 100L194 134"/><path stroke-width="1" opacity=".5" d="M126 100L194 168"/><path stroke-width="1" opacity=".5" d="M126 134L194 32"/><path stroke-width="1" opacity=".5" d="M126 134L194 66"/><path stroke-width="1" opacity=".5" d="M126 134L194 100"/><path stroke-width="1" opacity=".5" d="M126 134L194 134"/><path stroke-width="1" opacity=".5" d="M126 134L194 168"/><path stroke-width="1" opacity=".5" d="M126 168L194 32"/><path stroke-width="1" opacity=".5" d="M126 168L194 66"/><path stroke-width="1" opacity=".5" d="M126 168L194 100"/><path stroke-width="1" opacity=".5" d="M126 168L194 134"/><path stroke-width="1" opacity=".5" d="M126 168L194 168"/><path stroke-width="1" opacity=".5" d="M194 32L260 66"/><path stroke-width="1" opacity=".5" d="M194 32L260 100"/><path stroke-width="1" opacity=".5" d="M194 32L260 134"/><path stroke-width="1" opacity=".5" d="M194 66L260 66"/><path stroke-width="1" opacity=".5" d="M194 66L260 100"/><path stroke-width="1" opacity=".5" d="M194 66L260 134"/><path stroke-width="1" opacity=".5" d="M194 100L260 66"/><path stroke-width="1" opacity=".5" d="M194 100L260 100"/><path stroke-width="1" opacity=".5" d="M194 100L260 134"/><path stroke-width="1" opacity=".5" d="M194 134L260 66"/><path stroke-width="1" opacity=".5" d="M194 134L260 100"/><path stroke-width="1" opacity=".5" d="M194 134L260 134"/><path stroke-width="1" opacity=".5" d="M194 168L260 66"/><path stroke-width="1" opacity=".5" d="M194 168L260 100"/><path stroke-width="1" opacity=".5" d="M194 168L260 134"/><path class="hot" d="M60 66L126 100L194 66L260 100"/><circle class="f" cx="60" cy="66" r="7"/><circle class="f" cx="60" cy="100" r="7"/><circle class="f" cx="60" cy="134" r="7"/><circle class="f" cx="126" cy="32" r="7"/><circle class="f" cx="126" cy="66" r="7"/><circle class="f" cx="126" cy="100" r="7"/><circle class="f" cx="126" cy="134" r="7"/><circle class="f" cx="126" cy="168" r="7"/><circle class="f" cx="194" cy="32" r="7"/><circle class="f" cx="194" cy="66" r="7"/><circle class="f" cx="194" cy="100" r="7"/><circle class="f" cx="194" cy="134" r="7"/><circle class="f" cx="194" cy="168" r="7"/><circle class="f" cx="260" cy="66" r="7"/><circle class="f" cx="260" cy="100" r="7"/><circle class="f" cx="260" cy="134" r="7"/></svg></div><div class="cap"><h3>Neural networks from scratch</h3><p>Small networks, coded by hand.</p><span>Jan to Apr 2024</span></div></summary>
+<div class="more"><ul><li>A decoder GPT trained on books.</li><li>A GPT that learns base-10 arithmetic.</li><li>An autoencoder and classifier for handwritten digits.</li></ul></div></details>
+<details class="card" id="games"><summary><div class="art"><svg class="line" viewBox="0 0 320 200" aria-hidden="true"><path d="M96 146L132 60l36 86z"/><path d="M196 60c14 0 18 10 24 28l20 58M218 92l-26 54"/><path class="hot" d="M-10 172Q160 150 330 172"/><circle class="hotf" cx="262" cy="42" r="6"/><circle class="f" cx="52" cy="48" r="2.5"/><circle class="f" cx="82" cy="28" r="2"/><circle class="f" cx="292" cy="92" r="2.5"/><circle class="f" cx="40" cy="110" r="2"/></svg></div><div class="cap"><h3>Games</h3><p>Deltalambda and Oltrecielo.</p><span>For fun</span></div></summary>
+<div class="more"><p>Two games I made: Deltalambda and Oltrecielo.</p></div></details>
+</div></div></section>
 <section class="band" id="papers"><div class="in"><h2>Papers</h2><ul class="rows">
 <li><div><h3>Adaptive Control Algorithm for Real-Time Thrust-Controlled Vehicles</h3><span>CEAS-AIDAA, Turin, Dec 2025. First author</span></div><div><p>The control algorithm I designed and then flew on Trinity. I wrote and presented the paper.</p><div class="go"><a href="https://www.aidaa.it/wp-content/uploads/2025/11/Scientific_Porgramme_CEAS-AIDAA-2025.pdf">Conference program</a></div></div></li>
 <li><div><h3>RedPill: Architecture and Engineering of a Miniaturized PocketQube Platform for LEO Missions</h3><span>CEAS-AIDAA, Turin, Dec 2025. Co-author</span></div><div><p>I contributed the attitude and orbit control boards, a payload test board and an IMU calibration routine.</p><div class="go"><a href="https://www.aidaa.it/wp-content/uploads/2025/11/Scientific_Porgramme_CEAS-AIDAA-2025.pdf">Conference program</a></div></div></li>
@@ -105,15 +95,10 @@ a:hover{opacity:.7}
 <li><div><h3>BSc Aerospace Engineering</h3><span>University of Padua, 2023 to 2026</span></div><div><p>Graduated 110/110 cum laude, the highest grade.</p></div></li>
 <li><div><h3>Space-grade soldering</h3><span>ESA ESTEC, May 2025</span></div><div><p>Selected through J2050 for ESA’s two-day course.</p></div></li>
 <li><div><h3>YouTube</h3><span>Since Aug 2024</span></div><div><p>I film the rockets as I build them. About 6,000 subscribers and 300,000 views.</p><div class="go"><a href="https://www.youtube.com/@nicola_gaiani">Visit the channel</a></div></div></li>
-<li><div><h3>Games</h3><span>For fun</span></div><div><p>Deltalambda and Oltrecielo.</p></div></li>
 </ul></div></section>
 </main>
 <footer class="band"><div class="in"><h2>Let’s talk</h2><div class="go"><a href="https://www.linkedin.com/in/nicola-gaiani/">LinkedIn</a><a href="https://www.youtube.com/@nicola_gaiani">YouTube</a><a href="https://github.com/NicolaGhub">GitHub</a></div></div></footer>
-<script type="module">
-import {mountTrinity} from './trinity/trinity.js';
-mountTrinity(document.getElementById('fly-in'),{parts:['launch']});
-mountTrinity(document.getElementById('gallery'),{parts:['posters']});
-</script>
+<script type="module" src="page.js"></script>
 <script type="module" src="look.js"></script>
 </body>
 </html>
