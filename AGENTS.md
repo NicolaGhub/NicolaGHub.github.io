@@ -8,7 +8,7 @@ In short: put the files you have under `assets/`, describe them and the idea beh
 
 ## What the site is
 
-One page in English, built around Trinity, a rocket that steers itself. It opens with Nicola's name and links over the launch, which plays by itself. Below are the projects as compact cards; each opens in place, and the Trinity card holds the full scroll animation and the posters. Two looks with the same content are being compared: black and minimal (`index.html`), and warm cut paper (`cozy.html`). So deliver images in natural colours, without filters, text or frames: the site agent adapts them to each look.
+One page in English, built around Trinity, a rocket that steers itself. It opens with Nicola's name and links over the launch, which plays by itself. Below are the projects as compact cards; each opens in place, and the Trinity card holds the full scroll animation and the posters. Two looks with the same content are being compared: black and minimal (`index.html`), and warm and filmic, with an old geological map and chalk drawings over graded pictures (`cozy.html`). So deliver images in natural colours, without filters, text or frames: the site agent adapts them to each look.
 
 ## This repository is public
 
@@ -120,7 +120,7 @@ Link to reference images and videos instead of uploading them: they belong to so
 
 ## Do not touch
 
-- `index.html`, `cozy.html`, `page.css`, `page.js`, `look.js` and any other page
+- `index.html`, `cozy.html`, `page.css`, `page.js`, `look.js`, `images/` and any other page
 - `trinity/`, unless you are the Trinity agent
 - other code outside `trinity/`, and `fonts/`
 - `README.md`, this file, and the repository settings, including visibility and Pages
