@@ -1,4 +1,4 @@
-// Shared by index.html and cozy.html: switches between the two looks and hides the scroll hint.
+// Shared by index.html (cozy) and black.html: switches between the two looks and hides the scroll hint.
 // Loaded after the Trinity module, so every section is already in the page.
 const KEY='look-place';
 const link=document.querySelector('.look');

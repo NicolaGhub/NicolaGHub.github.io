@@ -1,4 +1,4 @@
-// Shared by index.html and cozy.html: the launch behind the name, and the project cards.
+// Shared by index.html (cozy) and black.html: the launch behind the name, and the project cards.
 import {mountTrinity} from './trinity/trinity.js';
 const $=id=>document.getElementById(id),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -10,7 +10,7 @@ const $=id=>document.getElementById(id),calm=matchMedia('(prefers-reduced-motion
   sec.removeAttribute('id');            // the full story inside the Trinity card keeps that name
   let p=0,last=0,raf=0,seen=true;
   // the module measures from the top of the window, so the box's own position is taken out
-  // the hand-drawn height bar of cozy.html follows the height the module shows, and stays at the highest point
+  // the hand-drawn height bar of index.html follows the height the module shows, and stays at the highest point
   const gauge=$('gauge'),fill=$('gauge-fill'),height=box.querySelector('.h-z'),time=box.querySelector('.h-t');let top=0;
   if(gauge)new MutationObserver(()=>{const m=top=Math.max(top,parseFloat(height.textContent)||0,parseFloat(time.textContent)>30?81:0);fill.setAttribute('y',300-m*3);fill.setAttribute('height',m*3);gauge.classList.toggle('top',m>=80)}).observe(box.querySelector('dl'),{childList:true,characterData:true,subtree:true});
   const place=()=>{box.scrollTop=p*(sec.offsetHeight-box.clientHeight)+box.getBoundingClientRect().top};
@@ -36,3 +36,25 @@ for(const card of document.querySelectorAll('.card')){
 }
 const fromHash=()=>{const c=location.hash.length>1&&$(location.hash.slice(1));if(c?.matches?.('.card')){c.open=true;fill(c);c.scrollIntoView({behavior:'instant'})}};
 fromHash();addEventListener('hashchange',fromHash);
+
+// ---- Video clips: the picture first, the YouTube player only after a click. When the clip ends
+// the picture comes back, so YouTube's suggested videos never show.
+for(const link of document.querySelectorAll('.play'))link.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();
+  const {video,start,end}=link.dataset,host='https://www.youtube-nocookie.com',f=document.createElement('iframe');
+  f.src=`${host}/embed/${video}?`+new URLSearchParams({start,end,autoplay:1,rel:0,playsinline:1,enablejsapi:1,origin:location.origin});
+  f.title=link.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+  let timer;
+  const close=()=>{removeEventListener('message',hear);clearInterval(timer);const back=document.activeElement===f;f.replaceWith(link);if(back)link.focus({preventScroll:true})};
+  const hear=m=>{
+    if(m.source!==f.contentWindow||m.origin!==host)return;
+    let d;try{d=JSON.parse(m.data)}catch{return}
+    clearInterval(timer);
+    const i=d.info,state=d.event==='onStateChange'?i:i?.playerState,at=i?.currentTime;
+    if(state===0||at>=+end-.15&&at<+end+2)close();
+  };
+  addEventListener('message',hear);
+  f.onload=()=>{timer=setInterval(()=>f.contentWindow?.postMessage(JSON.stringify({event:'listening',id:1}),host),250)}; // asks the player to report its state
+  link.replaceWith(f);f.focus();
+});
