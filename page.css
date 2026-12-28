@@ -38,9 +38,10 @@
 .shut-card{display:block;margin:clamp(28px,4vw,52px) auto 0;min-height:48px;padding:0 22px;font:600 16px/1 var(--body);cursor:pointer;background:none;color:inherit;border:1.5px solid}
 @media(max-width:900px){.card,.card.big{grid-column:span 3}}
 @media(max-width:760px){
+ :root{--tr-fade:14svh}
  /* the flight moves down, clear of the name */
  #top::before{background:linear-gradient(#000 27%,rgba(0,0,0,.45) 42%,transparent 55%,transparent 76%,rgba(0,0,0,.75))}
- #fly-in{top:27svh;bottom:-27svh}#fly-in::after{content:"";position:absolute;z-index:1;inset:0 0 auto;height:90px;background:linear-gradient(#000,transparent)}
+ #fly-in{top:27svh;bottom:-27svh}#fly-in{-webkit-mask-image:linear-gradient(#000 calc(73% - var(--tr-fade,24svh)),transparent 73%);mask-image:linear-gradient(#000 calc(73% - var(--tr-fade,24svh)),transparent 73%)}#fly-in::after{content:"";position:absolute;z-index:1;inset:0 0 auto;height:90px;background:linear-gradient(#000,transparent)}
  #fly-in dl,#fly-in .tag{display:none}
  .card[open] summary{grid-template-columns:minmax(0,1fr)}
  #again{right:14px;bottom:14px;padding:0 12px}.hint{left:14px;transform:none;align-items:flex-start;padding:12px 4px 20px}
