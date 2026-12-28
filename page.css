@@ -52,13 +52,15 @@
 /* Logos in their own colours. The white square shows through the cut-out play sign and "in". */
 .bar a[href*="youtube"] svg{fill:#f03;background:linear-gradient(#fff,#fff) center/50% 50% no-repeat}
 .bar a[href*="linkedin"] svg{fill:#0a66c2;background:linear-gradient(#fff,#fff) center/80% 80% no-repeat}
-/* Switch between the two looks, like a light and dark switch: moon for black, sun for cozy. Same place on both pages. */
-.bar a.look{--on:0;flex:none;align-self:center;position:relative;width:84px;height:44px;min-height:0;margin-left:auto;padding:0;border:2px solid #fff;border-radius:22px;box-shadow:none;background:#16181d;color:#fff;transform:none;transition:background .22s}
-.bar a.look::before{content:"";position:absolute;top:3px;left:3px;width:34px;height:34px;border-radius:50%;background:#fff;transform:translateX(calc(var(--on)*40px));transition:transform .22s}
-.bar a.look svg{position:absolute;top:10px;width:20px;height:20px;transition:color .22s}.bar .moon{left:10px;color:#16181d}.bar .sun{left:50px}
-[data-look=cozy] .bar a.look,.bar a.look.slide{--on:1;background:#c98a3a}[data-look=cozy] .bar a.look.slide{--on:0;background:#16181d}
-[data-look=cozy] .bar .moon,.bar .slide .moon{color:#fff}[data-look=cozy] .bar .slide .moon{color:#16181d}
-[data-look=cozy] .bar .sun,.bar .slide .sun{color:#8a5512}[data-look=cozy] .bar .slide .sun{color:#fff}
-@media(max-width:760px){.bar a.look{margin-left:8px}}
-@media(max-width:360px){.bar a.look{width:72px}.bar a.look::before{transform:translateX(calc(var(--on)*28px))}.bar .sun{left:38px}}
-@media(prefers-reduced-motion:reduce){.bar a.look,.bar a.look *,.bar a.look::before{transition:none}}
+/* Switch between the two looks, built like the ones in iPhone Settings: off is black, on is cozy. The knob carries a moon or a sun. */
+.bar a.look{--on:0;flex:none;align-self:center;position:relative;width:60px;height:36px;min-height:0;margin-left:auto;padding:0;border:0;border-radius:18px;box-shadow:none;background:#5b5b60;color:#1c1c1e;transform:none;transition:background .25s}
+.bar a.look::before{content:"";position:absolute;top:2px;left:2px;width:32px;height:32px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.2)}
+.bar a.look::after{content:"";position:absolute;inset:-6px}
+.bar a.look svg{position:absolute;top:9px;left:9px;width:18px;height:18px}
+.bar a.look::before,.bar a.look svg{transform:translateX(calc(var(--on)*24px));transition:transform .25s cubic-bezier(.4,0,.2,1),opacity .25s}
+.bar .sun{opacity:var(--on)}.bar .moon{opacity:calc(1 - var(--on))}
+[data-look=cozy] .bar a.look,.bar a.look.slide{--on:1;background:#34c759}[data-look=cozy] .bar a.look.slide{--on:0;background:#5b5b60}
+.bar a.look:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(min-width:761px){.bar a.look{position:absolute;top:24px;right:24px}}
+@media(max-width:760px){.bar a.look{margin:0 4px 0 10px}}
+@media(prefers-reduced-motion:reduce){.bar a.look,.bar a.look::before,.bar a.look svg{transition:none}}

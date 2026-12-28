@@ -31,7 +31,7 @@ link.addEventListener('click',e=>{
   e.preventDefault();
   if(link.classList.contains('slide'))return;
   link.classList.add('slide');            // the knob slides across, then the other page opens
-  setTimeout(()=>{leave();location.href=link.href},matchMedia('(prefers-reduced-motion:reduce)').matches?0:220);
+  setTimeout(()=>{leave();location.href=link.href},matchMedia('(prefers-reduced-motion:reduce)').matches?0:270);
 });
 addEventListener('pageshow',()=>link.classList.remove('slide')); // when coming back with the browser's Back button
 addEventListener('keydown',e=>{
