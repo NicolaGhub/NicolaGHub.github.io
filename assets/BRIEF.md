@@ -23,6 +23,7 @@ Everything comes from Nicola's own project: CAD, flight data, posters and reel. 
 - `other/trinity-3d/trinity-flower-flight.json`: the first 6.3 s in finer steps, with the drawing weights that shape the flower.
 - `other/trinity-3d/launch-pad-v2.bin`: the launch pad (box, feet, printed holder, ignition electronics), 4,584 triangles, replaces `launch-pad.bin`, same vertex format as the rocket, metres, z = 0 on the ground. Modelled by eye from photos, so sizes are estimates.
 - `other/trinity-3d/launch-ground.webp`, `launch-ground-near.webp`, `launch-plants.bin`: ground and plants of the 3D launch site, for the scene described below.
+- `other/trinity-3d/trinity-film.bin`, `trinity-film-flight.json`, `trinity-film-descents.bin`: CAD line drawings, flight log and solver searches for the film drawn in code, described in `trinity/README.md`.
 - `other/trinity-3d/launch-field.webp`: the same ground as a square, 280 m wide, launch point at the centre, as the scroll animation uses it.
 - `other/trinity-3d/trinity-descents.json`: paths of the control algorithm on the ground. First value 1 is red, 0 is grey; then points in metres.
 

@@ -20,7 +20,7 @@ launch:{html:()=>`<section class="tr tr-launch" id="launch" aria-label="Trinity 
 mount:(el,opt)=>mountLaunch(el,opt).catch(e=>{console.error(e);el.classList.add('no3d')})},
 
 reel:{html:()=>`<section class="tr tr-reel" id="how" aria-label="How Trinity stays upright">
- <div class="stage"><div class="words"><h3>This is a real flight.</h3><p>Scroll to move through it, or pick a moment on the line below.</p><div class="ctl"><button type="button" class="go-reel">Play</button></div></div><video muted playsinline preload="none" aria-hidden="true"></video><div class="dots"></div></div>
+ <div class="stage"><canvas class="film" aria-hidden="true"></canvas><canvas class="ink" aria-hidden="true"></canvas><div class="words"><h3>This is a real flight.</h3><p>Scroll to move through it, or pick a moment on the line below.</p><div class="ctl"><button type="button" class="go-reel">Play</button></div></div><div class="dots"></div></div>
 </section>`,mount:mountReel},
 
 posters:{html:assets=>`<section class="tr tr-posters" id="posters"><div class="band"><div class="in">
@@ -31,7 +31,7 @@ posters:{html:assets=>`<section class="tr tr-posters" id="posters"><div class="b
 };
 
 // parts that pages may still ask for, but that are not shown for now
-const PAUSED=['reel'];
+const PAUSED=[];
 
 export function mountTrinity(container,{parts=['launch','reel','posters'],assets='assets/'}={}){
   parts=parts.filter(p=>!PAUSED.includes(p));

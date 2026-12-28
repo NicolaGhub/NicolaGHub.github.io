@@ -24,10 +24,13 @@
 .tr-launch.no3d{height:auto}.tr-launch.no3d .stage{position:relative;background:#000 url(../assets/photos/trinity-poster-flower.webp) 70% 50%/contain no-repeat}.tr-launch.no3d canvas,.tr-launch.no3d dl,.tr-launch.no3d .tag{display:none}
 /* reel */
 .tr-reel{position:relative;height:1050vh}
-.tr-reel .stage{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4vw;align-items:center;padding:0 max(5vw,18px) 64px}
-.tr-reel video{filter:contrast(1.04);height:calc(100svh - 72px);aspect-ratio:720/972;display:block;object-fit:contain;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 90%,transparent);opacity:0;transition:opacity .6s}.tr-reel.ready video{opacity:1}
+.tr-reel .stage{background:#030504}
+.tr-reel canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s}.tr-reel.ready canvas{opacity:1}
+.tr-reel .stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.6) 30%,transparent 48%),linear-gradient(var(--paper),transparent 9%,transparent 88%,var(--paper))}
+.tr-reel .words{position:absolute;z-index:2;left:max(5vw,18px);top:50%;width:min(430px,34vw);transform:translateY(-50%)}
+.tr-reel.no3d{height:auto}.tr-reel.no3d .stage{position:relative;height:auto;padding:80px max(5vw,18px)}.tr-reel.no3d .words{position:static;transform:none;width:auto}.tr-reel.no3d .ctl,.tr-reel.no3d .dots,.tr-reel.no3d canvas{display:none}
 .tr-reel h3{min-height:3.1em}
-.tr-reel .dots{position:absolute;left:max(5vw,18px);right:max(5vw,18px);bottom:14px;display:flex;gap:3px}
+.tr-reel .dots{position:absolute;z-index:2;left:max(5vw,18px);right:max(5vw,18px);bottom:14px;display:flex;gap:3px}
 .tr-reel .dots button{flex:1 1 0;min-height:44px;padding:0;border:0;background:none;position:relative}.tr-reel .dots button::after{content:"";position:absolute;left:0;right:0;top:20px;height:4px;background:#4a4a4a}.tr-reel .dots .on::after{background:#fff}.tr-reel .dots button:hover::after{height:10px;top:17px}
 /* posters */
 .tr-posters .head{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:end;margin-bottom:28px}.tr-posters .head .ctl{margin:0}
@@ -39,7 +42,8 @@
 @media(max-width:800px){
  .tr-launch .stage::after{background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.55) 24%,transparent 42%)}
  .tr-launch .say{top:auto;bottom:104px;width:auto;right:18px;transform:none}.tr-launch .say p{margin-top:8px}.tr-launch .say .ctl{margin-top:14px}.tr-launch .say h3{font-size:25px}
- .tr-reel .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0;padding-top:84px}.tr-reel h3{font-size:27px;min-height:4.1em}.tr-reel .words p{display:none}.tr-reel .words .ctl{margin-top:12px}.tr-reel video{width:100%;height:100%;aspect-ratio:auto}
+ .tr-reel .words{top:84px;right:18px;width:auto;transform:none}.tr-reel h3{font-size:27px;min-height:3.1em}.tr-reel .words p{display:none}.tr-reel .words .ctl{margin-top:12px}
+ .tr-reel .stage::before{background:linear-gradient(var(--paper),rgba(0,0,0,.72) 240px,transparent 330px,transparent 90%,var(--paper))}
  .tr-reel .dots button:nth-child(n){pointer-events:none}
  .tr-posters .pin{grid-template-columns:minmax(0,1fr)}
  .tr-posters dialog[open]{grid-template-columns:minmax(0,1fr);align-content:start;overflow:auto;gap:18px}.tr-posters dialog img{height:auto;width:100%;max-height:68dvh}.tr-posters .patch{max-width:320px;margin:auto}
