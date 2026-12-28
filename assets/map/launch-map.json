@@ -1,0 +1,16 @@
+{
+ "file": "launch-map.webp",
+ "launch_px": [
+  1024,
+  768
+ ],
+ "landing_px": [
+  1207,
+  751
+ ],
+ "metres_per_pixel": 0.13672,
+ "orientation": "not north-up: x of the flight data points right, y points up. North is unknown.",
+ "source": "Stitched from the rocket's own onboard video, by Nicola's project",
+ "licence": "not chosen yet, ask Nicola",
+ "attribution": ""
+}

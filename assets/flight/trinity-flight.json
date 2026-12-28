@@ -1,0 +1,25 @@
+{
+ "flight": "Trinity test flight",
+ "units": "seconds, metres from the launch point",
+ "axes": "x and y are the rocket board's axes, not east and north. North is unknown. There are no GPS coordinates.",
+ "apogee_m": 80.7,
+ "apogee_t": 3.6,
+ "max_speed_kmh": 157.1,
+ "landing_t": 37.1,
+ "measured": "0-19.66 s: motion sensor (IMU), corrected with the onboard video.",
+ "estimated": [
+  "After 19.66 s: rotation from video only.",
+  "Phone zoom between 15 and 32 s, used with the ground video.",
+  "Between 32 and 34 s the two videos differ by up to 1.7 m in height, later by less than 0.5 m.",
+  "Event times are rounded to the nearest row."
+ ],
+ "filtering": "Rebuilt from sensor data and two videos, resampled at 20 rows per second. The barometer was broken and is not used.",
+ "missing": "The flight date is not recorded here. east and north are left out because they are unknown.",
+ "columns": {
+  "t": "seconds from liftoff",
+  "alt": "metres above the launch point, negative at landing because the ground there is lower",
+  "x": "metres from the launch point, board axis",
+  "y": "metres from the launch point, board axis",
+  "event": "liftoff, burnout, chute (ejected), apogee, landing"
+ }
+}
