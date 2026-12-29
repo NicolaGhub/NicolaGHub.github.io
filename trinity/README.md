@@ -36,6 +36,7 @@ mountTrinity(document.querySelector('#fly-in'), {parts: ['launch'], assets: 'ass
 | `--tr-head` | same as `--tr-body` | heading typeface |
 | `--tr-case` | `uppercase` | capitals in headings and buttons, or `none` |
 | `--tr-fade` | `24svh` | height of the soft lower edge of the launch, which fades into whatever is behind it. `0px` for a hard edge |
+| `--tr-top` | `84px` | distance of the reel's text from the top of the window when it stands above the drawing (phones, narrow tall windows) |
 
 The page loads the typefaces.
 
@@ -65,6 +66,7 @@ The page loads the typefaces.
 ## The film
 
 - Every scene is a function of time in a 720 x 972 frame. The canvas fills the screen; the frame sits to the right of the text, or below it on narrow screens.
+- Camera moves are B-splines and shots are joined by moving one camera from one to the next, so nothing jumps. Each wire is one curve from contact to chip pad. The cost surface is a mesh and the point on it is simulated. The nose linkage is solved from the servo horn outwards.
 - `trinity-film.bin` holds the CAD parts as line drawings: a JSON header (parts, gimbal linkages, board axes), then vertices, faces and feature lines. The gimbals move by their real linkages.
 - `trinity-film-flight.json` is height, attitude, gimbal angles (`tilt`, degrees, outer then inner) and motors on, every 0.02 s, from the flight log. The three strips of the climb are the exhaust lines of the nozzles, with the sideways part of the gimbal angle drawn ten times larger. `trinity-film-descents.bin` holds 2400 of the solver's searches: int16 x, y for 54 steps each, then one byte per search that says when its line turns red.
 - It loads when the section comes near and draws only while time moves. On slow devices it lowers its resolution. Without WebGL 2 the captions become plain text.
