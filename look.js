@@ -35,6 +35,7 @@ link.addEventListener('click',e=>{
 });
 addEventListener('pageshow',()=>link.classList.remove('slide')); // when coming back with the browser's Back button
 addEventListener('keydown',e=>{
+  if(document.documentElement.classList.contains('win'))return; // inside a project window
   if(e.key?.toLowerCase()!=='c'||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
   if(e.target.closest?.('input,textarea,select,[contenteditable]')||document.querySelector('dialog[open]'))return;
   link.click();

@@ -8,7 +8,7 @@ In short: put the files you have under `assets/`, describe them and the idea beh
 
 ## What the site is
 
-One page in English, built around Trinity, a rocket that steers itself. It opens with Nicola's name and links over the launch, which plays by itself. Below are the projects as compact cards; each opens in place, and the Trinity card holds the full scroll animation and the posters. There are two looks with the same content. Cozy (`index.html`) opens by default: warm and filmic, with an old geological map and chalk drawings over graded pictures. Black and minimal (`black.html`) is reached with the switch in the top right corner. `cozy.html` only redirects to the main address. So deliver images in natural colours, without filters, text or frames: the site agent adapts them to each look.
+One page in English, built around Trinity, a rocket that steers itself. It opens with Nicola's name and links over a silent video of the landing. Below are the projects as compact cards; each opens in a window, like on a Mac, and closing it returns to the page. The Trinity window holds the full scroll animation, the film and the posters. A window is the same page in a frame (`?window=trinity`), so the animation still scrolls a page of its own. There are two looks with the same content. Cozy (`index.html`) opens by default: warm and filmic, with an old geological map and chalk drawings over graded pictures. Black and minimal (`black.html`) is reached with the switch in the top right corner. `cozy.html` only redirects to the main address. So deliver images in natural colours, without filters, text or frames: the site agent adapts them to each look.
 
 ## This repository is public
 
